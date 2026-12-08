@@ -4,10 +4,10 @@
 
   // In the real product each guest gets a secret link and these come from the server.
   var GUESTS = {
-    "olya-seryozha": { label: "Оля и Серёжа (2 места)", greeting: "Дорогие Оля и Серёжа", to: "Оли и Серёжи", you: "вас", seats: 2 },
+    "olya-seryozha": { label: "Оля и Серёжа (2 места)", greeting: "Дорогие Оля и Серёжа", to: "Оли и Серёжи", you: "вас", seats: 2, people: ["Оля", "Серёжа"] },
     "babushka-valya": { label: "Бабушка Валя (1 место)", greeting: "Дорогая бабушка Валя", to: "любимой бабушки Вали", you: "тебя", seats: 1 },
-    "maksim": { label: "Максим (1 место, +1)", greeting: "Дорогой Максим", to: "Максима", you: "тебя", seats: 2, single: true },
-    "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", seats: 4 }
+    "maksim": { label: "Максим (1 место, +1)", greeting: "Дорогой Максим", to: "Максима", you: "тебя", seats: 2, single: true, people: ["Максим", "Твоя пара (+1)"] },
+    "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
   var WEDDING = { start: new Date(2027, 8, 11, 15, 0, 0), end: new Date(2027, 8, 11, 23, 59, 0) };
@@ -154,9 +154,9 @@
   var form = $("#rsvpForm");
   var thanks = $("#thanks");
   var cancelBtn = $("#cancelEdit");
-  var partySize = $("#partySize");
+  var people = guest.people || [];
   var LABELS = {
-    partySize: "Сколько вас будет",
+    people: "Кто придёт",
     food: "Ограничения в еде",
     drinks: "Напитки",
     transfer: "Трансфер",
@@ -165,13 +165,31 @@
     wish: "Пожелание"
   };
 
-  for (var i = 1; i <= guest.seats; i++) {
-    var opt = document.createElement("option");
-    opt.value = String(i);
-    opt.textContent = i === 1 ? "1 — только я" : String(i);
-    opt.defaultSelected = i === guest.seats; // form.reset() returns to the invited number
-    partySize.appendChild(opt);
-  }
+  // One checkbox per invited person. Everyone starts ticked (form.reset() returns to that); guests untick who can't come.
+  var CHECK_SVG = '<svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1"/></svg>';
+  people.forEach(function (name) {
+    var label = document.createElement("label");
+    label.className = "person";
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.name = "people";
+    input.value = name;
+    input.defaultChecked = true;
+    var box = document.createElement("span");
+    box.className = "person__box";
+    box.innerHTML = CHECK_SVG;
+    var title = document.createElement("span");
+    title.className = "person__name";
+    title.textContent = name;
+    var state = document.createElement("span");
+    state.className = "person__state";
+    state.setAttribute("aria-hidden", "true");
+    label.appendChild(input);
+    label.appendChild(box);
+    label.appendChild(title);
+    label.appendChild(state);
+    $("#peopleList").appendChild(label);
+  });
 
   function attendingValue() {
     var checked = $('input[name="attending"]:checked', form);
@@ -183,7 +201,7 @@
     $$("[data-show]", form).forEach(function (el) {
       var when = el.getAttribute("data-show");
       var show = a !== null && (when === "always" || when === a);
-      if (el.hasAttribute("data-seats") && guest.seats < 2) show = false;
+      if (el.hasAttribute("data-seats") && !people.length) show = false;
       el.hidden = !show;
     });
     if (a) $("#err-attending").hidden = true;
@@ -213,7 +231,6 @@
         }
       });
     });
-    if (data.attending && guest.seats < 2) data.answers.partySize = "1";
     return data;
   }
 
@@ -243,8 +260,12 @@
     var rows = [["Ответ", data.attending ? (plural ? "придём" : "приду") : (plural ? "не сможем" : "не смогу")]];
     Object.keys(LABELS).forEach(function (key) {
       var v = data.answers[key];
-      if (v === undefined || (key === "partySize" && guest.seats < 2)) return;
+      if (v === undefined) return;
       rows.push([LABELS[key], Array.isArray(v) ? v.join(", ") : v]);
+      if (key === "people") {
+        var absent = people.filter(function (name) { return v.indexOf(name) === -1; });
+        if (absent.length) rows.push(["Не смогут", absent.join(", ")]);
+      }
     });
     rows.forEach(function (row) {
       var wrap = document.createElement("div");
