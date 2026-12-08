@@ -13,7 +13,9 @@
   var WEDDING = { start: new Date(2027, 8, 11, 15, 0, 0), end: new Date(2027, 8, 11, 23, 59, 0) };
 
   var params = new URLSearchParams(location.search);
-  var guestKey = GUESTS[params.get("g")] ? params.get("g") : DEFAULT_GUEST;
+  // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
+  var rawKey = (params.get("g") || "").toLowerCase().replace(/[^a-z-]/g, "");
+  var guestKey = Object.prototype.hasOwnProperty.call(GUESTS, rawKey) ? rawKey : DEFAULT_GUEST;
   var guest = GUESTS[guestKey];
   var plural = guest.seats > 1 && !guest.single;
   var storeKey = "wedding-demo-rsvp:" + guestKey;
