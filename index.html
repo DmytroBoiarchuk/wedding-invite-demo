@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Анна &amp; Пётр — приглашение на свадьбу</title>
+  <meta name="description" content="Демо сайта-приглашения на свадьбу: персональная ссылка, тайминг, дресс-код и анкета гостя.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238E2A2E'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-style='italic' font-size='28' fill='%23F5F0E6' text-anchor='middle'%3EА%26П%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@400;500;600&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Reusable line-art: olive branch and wax seal -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="branch" viewBox="0 0 120 240">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 236 C 56 190, 68 140, 60 96 S 58 30, 66 6"/>
+        <g transform="translate(60 205) rotate(-28)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(62 182) rotate(-152)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(61 150) rotate(-34) scale(.9)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(60 124) rotate(-148) scale(.88)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(59 92) rotate(-38) scale(.78)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(60 66) rotate(-142) scale(.74)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(62 36) rotate(-50) scale(.62)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+        <g transform="translate(64 20) rotate(-128) scale(.55)"><path d="M0 0 C 9 -11, 30 -12, 42 0 C 30 11, 9 11, 0 0 Z"/><path d="M3 0 L 38 0"/></g>
+      </g>
+      <g fill="currentColor" opacity=".55">
+        <ellipse cx="76" cy="168" rx="5" ry="6.5"/>
+        <ellipse cx="46" cy="110" rx="4.5" ry="6"/>
+        <ellipse cx="74" cy="78" rx="4" ry="5.2"/>
+      </g>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stop-color="#B4464A"/>
+          <stop offset=".55" stop-color="#8E2A2E"/>
+          <stop offset="1" stop-color="#5E1619"/>
+        </radialGradient>
+      </defs>
+      <g fill="url(#wax)">
+        <circle cx="50" cy="50" r="44"/>
+        <circle cx="53" cy="47" r="43"/>
+        <circle cx="47" cy="53" r="43"/>
+        <circle cx="51" cy="54" r="42"/>
+      </g>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#5E1619" stroke-width="2" opacity=".6"/>
+      <circle cx="50" cy="50" r="29" fill="none" stroke="#C9686B" stroke-width=".8" opacity=".5"/>
+      <text x="50" y="58" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="25" fill="#F2D9D0" opacity=".92">А&amp;П</text>
+    </symbol>
+  </svg>
+
+  <!-- Envelope intro -->
+  <div class="intro" id="intro">
+    <div class="intro__inner">
+      <p class="intro__eyebrow">Персональное приглашение</p>
+      <p class="intro__to">для <span class="script" data-to>Оли и Серёжи</span></p>
+      <div class="envelope" id="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__letter">
+          <span class="envelope__letter-names">Анна <span class="amp">&amp;</span> Пётр</span>
+          <span class="envelope__letter-date">11 · 09 · 2027</span>
+        </div>
+        <div class="envelope__pocket"></div>
+        <div class="envelope__flap"></div>
+        <button class="seal" id="openEnvelope" type="button" aria-label="Открыть приглашение">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
+        </button>
+      </div>
+      <p class="intro__hint">Нажмите на печать, чтобы открыть</p>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. First screen -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero__branch hero__branch--left" aria-hidden="true"><use href="#branch"/></svg>
+      <svg class="hero__branch hero__branch--right" aria-hidden="true"><use href="#branch"/></svg>
+      <div class="hero__content">
+        <p class="eyebrow hero__anim" style="--d:0">Приглашение на свадьбу</p>
+        <h1 class="hero__names" id="hero-title">
+          <span class="hero__anim" style="--d:1">Анна</span>
+          <span class="hero__amp hero__anim" style="--d:2" aria-hidden="true">&amp;</span>
+          <span class="sr-only">и</span>
+          <span class="hero__anim" style="--d:3">Пётр</span>
+        </h1>
+        <p class="hero__date hero__anim" style="--d:4">
+          <span>суббота</span><span class="dot"></span><span>11 сентября 2027</span><span class="dot"></span><span>15:00</span>
+        </p>
+        <div class="hero__actions hero__anim" style="--d:5">
+          <button class="btn btn--primary" type="button" data-choose="yes" data-plural="С радостью придём">С радостью приду</button>
+          <button class="btn btn--ghost" type="button" data-choose="no" data-plural="К сожалению, не сможем">К сожалению, не смогу</button>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#letter" aria-label="Листать дальше"><span></span></a>
+    </section>
+
+    <!-- 2. Letter -->
+    <section class="section letter" id="letter">
+      <div class="container letter__grid">
+        <div class="arch reveal" aria-hidden="true">
+          <div class="arch__inner">
+            <svg class="arch__branch"><use href="#branch"/></svg>
+            <span class="arch__mono">А <span class="amp">&amp;</span> П</span>
+            <span class="arch__caption">здесь будет ваше фото</span>
+          </div>
+        </div>
+        <div class="letter__text reveal">
+          <p class="script letter__greeting"><span data-greeting>Дорогие Оля и Серёжа</span>!</p>
+          <p>Мы решили, что самый счастливый день нашей жизни должен пройти рядом с самыми близкими людьми. Поэтому приглашаем <span data-you>вас</span> разделить его с нами.</p>
+          <p>Будет тёплый сентябрьский вечер, живая музыка, много танцев и, конечно, очень вкусный ужин. Всё, что нужно знать, — ниже на этой странице.</p>
+          <p class="letter__sign">С любовью,<br><span class="script">Аня и Петя</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Countdown -->
+    <section class="section countdown" aria-labelledby="cd-title">
+      <div class="container">
+        <p class="eyebrow reveal" id="cd-title">До нашего «да» осталось</p>
+        <div class="countdown__grid reveal" id="countdown" role="timer" aria-live="off">
+          <div><span data-cd="d">000</span><small>дней</small></div>
+          <div><span data-cd="h">00</span><small>часов</small></div>
+          <div><span data-cd="m">00</span><small>минут</small></div>
+          <div><span data-cd="s">00</span><small>секунд</small></div>
+        </div>
+        <div class="countdown__cal reveal">
+          <a class="link-btn" id="gcal" target="_blank" rel="noopener noreferrer">Google Календарь</a>
+          <button class="link-btn" type="button" id="ics">Apple / Outlook (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Story -->
+    <section class="section story" aria-labelledby="story-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">01</span>
+          <h2 id="story-title">Как всё начиналось</h2>
+        </header>
+        <div class="story__grid">
+          <article class="story__card reveal">
+            <span class="story__year">2019</span>
+            <h3>Познакомились</h3>
+            <p>На дне рождения общего друга. Петя перепутал Аню с её сестрой — и весь вечер извинялся.</p>
+          </article>
+          <article class="story__card reveal">
+            <span class="story__year">2023</span>
+            <h3>Первый дом</h3>
+            <p>Съехались, завели кота Оливера и выяснили, кто на самом деле моет посуду.</p>
+          </article>
+          <article class="story__card reveal">
+            <span class="story__year">2026</span>
+            <h3>«Да!»</h3>
+            <p>Предложение на рассвете в горах. Кольцо чуть не улетело с ветром, но всё обошлось.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Programme -->
+    <section class="section program" aria-labelledby="program-title">
+      <div class="container program__wrap">
+        <header class="section__head reveal">
+          <span class="section__num">02</span>
+          <h2 id="program-title">Тайминг дня</h2>
+        </header>
+        <ol class="timeline">
+          <li class="reveal"><time>15:00</time><div><h3>Сбор гостей</h3><p>Welcome-напитки, лёгкие закуски и знакомство</p></div></li>
+          <li class="reveal"><time>16:00</time><div><h3>Церемония</h3><p>Выездная регистрация в оливковом саду</p></div></li>
+          <li class="reveal"><time>17:00</time><div><h3>Фуршет и фото</h3><p>Обнимаемся, поздравляем, фотографируемся</p></div></li>
+          <li class="reveal"><time>18:30</time><div><h3>Ужин</h3><p>Банкет, тосты и первый танец</p></div></li>
+          <li class="reveal"><time>21:30</time><div><h3>Торт</h3><p>И танцы до последнего гостя</p></div></li>
+          <li class="reveal"><time>23:30</time><div><h3>Завершение</h3><p>Трансфер развезёт всех по домам</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Location -->
+    <section class="section location" aria-labelledby="loc-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">03</span>
+          <h2 id="loc-title">Место</h2>
+        </header>
+        <div class="location__grid">
+          <div class="location__map reveal" aria-hidden="true">
+            <svg viewBox="0 0 400 300" class="map-art">
+              <rect width="400" height="300" fill="#EDE5D6"/>
+              <path d="M-10 210 C 80 180, 120 240, 210 205 S 340 150, 410 180" fill="none" stroke="#A3AD84" stroke-width="22" opacity=".45"/>
+              <path d="M40 -10 C 70 80, 150 110, 170 170 S 160 260, 200 310" fill="none" stroke="#fff" stroke-width="9"/>
+              <path d="M-10 90 C 90 100, 170 130, 260 110 S 360 60, 410 70" fill="none" stroke="#fff" stroke-width="6"/>
+              <g fill="#A3AD84" opacity=".7">
+                <circle cx="300" cy="200" r="12"/><circle cx="322" cy="214" r="9"/><circle cx="286" cy="222" r="8"/>
+                <circle cx="80" cy="60" r="10"/><circle cx="98" cy="48" r="7"/>
+                <circle cx="330" cy="40" r="9"/><circle cx="60" cy="250" r="11"/>
+              </g>
+              <g transform="translate(200 142)">
+                <circle r="34" fill="#8E2A2E" opacity=".12"/>
+                <path d="M0 18 C -14 0, -16 -8, -16 -14 a16 16 0 0 1 32 0 c 0 6, -2 14, -16 32Z" fill="#8E2A2E"/>
+                <circle cy="-14" r="6" fill="#F5F0E6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="location__info reveal">
+            <h3 class="location__name">Загородный клуб «Оливковая роща»</h3>
+            <p class="location__addr">Примерная улица, 1 · 40 минут от центра города</p>
+            <p>Церемония пройдёт на открытом воздухе, банкет — в стеклянном павильоне. Если будет прохладно, у нас есть пледы.</p>
+            <p><b>Трансфер</b> отправится от центральной площади в 14:15 и развезёт гостей обратно после праздника. Отметьте в анкете, если он вам нужен.</p>
+            <div class="location__actions">
+              <a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=olive+grove" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-demo-link>Маршрут для такси</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dress code -->
+    <section class="section dress" aria-labelledby="dress-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">04</span>
+          <h2 id="dress-title">Дресс-код</h2>
+        </header>
+        <p class="dress__lead reveal">Будем рады, если вы поддержите палитру праздника. Природные оттенки, лёгкие ткани, удобная обувь для газона. Белый оставим невесте.</p>
+        <ul class="palette reveal">
+          <li style="--c:#5F6B3F"><span></span>Олива</li>
+          <li style="--c:#A3AD84"><span></span>Шалфей</li>
+          <li style="--c:#D8C3A0"><span></span>Песок</li>
+          <li style="--c:#B4664A"><span></span>Терракота</li>
+          <li style="--c:#5A3E2E"><span></span>Шоколад</li>
+          <li style="--c:#8E2A2E"><span></span>Вишня</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Gifts -->
+    <section class="section gifts" aria-labelledby="gifts-title">
+      <div class="container gifts__wrap reveal">
+        <svg class="gifts__branch" aria-hidden="true"><use href="#branch"/></svg>
+        <h2 id="gifts-title" class="script">Пожелания по подаркам</h2>
+        <p>Лучший подарок — ваше присутствие. Если захотите порадовать нас чем-то ещё, мы будем благодарны за вклад в наше свадебное путешествие.</p>
+        <p class="gifts__note">Вместо цветов — бутылка любимого вина. Откроем её на первую годовщину и вспомним этот день.</p>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="container rsvp__wrap">
+        <header class="section__head section__head--center reveal">
+          <span class="section__num">05</span>
+          <h2 id="rsvp-title">Анкета гостя</h2>
+          <p class="rsvp__deadline">Пожалуйста, ответьте до 1 августа 2027</p>
+        </header>
+
+        <div class="card rsvp__card reveal">
+          <form id="rsvpForm" novalidate>
+            <fieldset class="choice" aria-describedby="err-attending">
+              <legend class="sr-only">Вы придёте?</legend>
+              <label class="choice__opt">
+                <input type="radio" name="attending" value="yes">
+                <span data-plural="С радостью придём">С радостью приду</span>
+              </label>
+              <label class="choice__opt">
+                <input type="radio" name="attending" value="no">
+                <span data-plural="К сожалению, не сможем">К сожалению, не смогу</span>
+              </label>
+            </fieldset>
+            <p class="field__error" id="err-attending" hidden>Пожалуйста, выберите вариант</p>
+
+            <div class="field" data-show="yes" data-seats hidden>
+              <label for="partySize">Сколько вас будет? <i>*</i></label>
+              <select id="partySize" name="partySize"></select>
+            </div>
+
+            <div class="field" data-show="yes" hidden>
+              <label for="food">Есть ли у вас пищевые ограничения или аллергии?</label>
+              <textarea id="food" name="food" rows="2" maxlength="500" placeholder="Например: вегетарианец, аллергия на орехи"></textarea>
+            </div>
+
+            <fieldset class="field" data-show="yes" hidden>
+              <legend>Что вы предпочитаете из напитков?</legend>
+              <div class="chips">
+                <label><input type="checkbox" name="drinks" value="Красное вино"><span>Красное вино</span></label>
+                <label><input type="checkbox" name="drinks" value="Белое вино"><span>Белое вино</span></label>
+                <label><input type="checkbox" name="drinks" value="Игристое"><span>Игристое</span></label>
+                <label><input type="checkbox" name="drinks" value="Крепкие напитки"><span>Крепкие напитки</span></label>
+                <label><input type="checkbox" name="drinks" value="Безалкогольные"><span>Безалкогольные</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field" data-show="yes" data-required="transfer" hidden>
+              <legend>Нужен ли вам трансфер? <i>*</i></legend>
+              <div class="chips">
+                <label><input type="radio" name="transfer" value="Да, туда и обратно"><span>Да, туда и обратно</span></label>
+                <label><input type="radio" name="transfer" value="Только туда"><span>Только туда</span></label>
+                <label><input type="radio" name="transfer" value="Нет, доберусь сам(а)"><span>Нет, доберусь сам(а)</span></label>
+              </div>
+              <p class="field__error" hidden>Это поле обязательно</p>
+            </fieldset>
+
+            <div class="field" data-show="yes" hidden>
+              <label for="song">Какая песня точно поднимет вас на танцпол?</label>
+              <input id="song" name="song" type="text" maxlength="200" placeholder="Исполнитель — название">
+            </div>
+
+            <fieldset class="field" data-show="no" hidden>
+              <legend>Жаль! Хотите посмотреть онлайн-трансляцию церемонии?</legend>
+              <div class="chips">
+                <label><input type="radio" name="stream" value="Да, пришлите ссылку"><span>Да, пришлите ссылку</span></label>
+                <label><input type="radio" name="stream" value="Нет, спасибо"><span>Нет, спасибо</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field" data-show="always" hidden>
+              <label for="wish">Пожелание молодожёнам</label>
+              <textarea id="wish" name="wish" rows="3" maxlength="1000" placeholder="Пара тёплых слов — мы прочитаем их после свадьбы"></textarea>
+            </div>
+
+            <div class="rsvp__submit" data-show="always" hidden>
+              <button class="btn btn--primary" type="submit">Отправить ответ</button>
+              <button class="link-btn" type="button" id="cancelEdit" hidden>Отмена</button>
+            </div>
+          </form>
+
+          <div class="thanks" id="thanks" hidden>
+            <p class="script thanks__title" id="thanksTitle">Спасибо!</p>
+            <p id="thanksText"></p>
+            <dl class="thanks__summary" id="thanksSummary"></dl>
+            <button class="link-btn" type="button" id="editAnswer">Изменить ответ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contacts -->
+    <section class="section contacts" aria-labelledby="contacts-title">
+      <div class="container contacts__wrap reveal">
+        <h2 id="contacts-title" class="eyebrow">Остались вопросы?</h2>
+        <p class="contacts__who">Наш организатор <b>Мария</b> с радостью поможет</p>
+        <div class="contacts__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-demo-link>Telegram</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-demo-link>WhatsApp</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-demo-link>Позвонить</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <svg class="footer__seal" aria-hidden="true"><use href="#seal"/></svg>
+      <p class="script footer__names">Анна &amp; Пётр</p>
+      <p class="footer__date">11 · 09 · 2027</p>
+    </footer>
+  </main>
+
+  <!-- Demo controls: not part of a real invitation -->
+  <aside class="demo" id="demo" aria-label="Демо-панель">
+    <button class="demo__toggle" type="button" id="demoToggle" aria-expanded="false">Демо</button>
+    <div class="demo__panel" id="demoPanel" hidden>
+      <p>Каждый гость получает свою ссылку с личным обращением. Посмотреть как:</p>
+      <select id="demoGuest" aria-label="Выбрать гостя"></select>
+      <button class="link-btn" type="button" id="demoReset">Сбросить мой ответ</button>
+      <p class="demo__note">Ответы в демо сохраняются только в этом браузере.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
