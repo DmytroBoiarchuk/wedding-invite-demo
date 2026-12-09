@@ -64,7 +64,13 @@
     envelope.setAttribute("data-state", state);
     seal.disabled = state !== "closed";
     cue.tabIndex = state === "closed" ? -1 : 0;
+    // Nothing to scroll to until the envelope is opened.
+    document.documentElement.classList.toggle("is-sealed", state === "closed");
   }
+  // Older iPhones scroll the page with a finger even when it is overflow: hidden.
+  document.addEventListener("touchmove", function (e) {
+    if (envelopeState() === "closed" && !e.target.closest(".demo")) e.preventDefault();
+  }, { passive: false });
   function envelopeState() { return envelope.getAttribute("data-state"); }
 
   var seen = false;
@@ -411,7 +417,7 @@
   });
   $("#demoEnvelope").addEventListener("click", function () {
     try { sessionStorage.removeItem(envelopeKey); } catch (e) { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: "instant" });
     setEnvelope("closed");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();

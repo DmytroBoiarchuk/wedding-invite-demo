@@ -294,6 +294,81 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @keyframes fade-out { to { opacity: 0; visibility: hidden; } }
 @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
+/* ---------- phone: the envelope fills the first screen and the invitation is inside it ---------- */
+@media (max-width: 639px) {
+  .cover {
+    z-index: 3;
+    min-height: 100vh;
+    min-height: 100lvh;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  .cover__branch { z-index: 9; }
+  .env-root { position: relative; width: 100%; }
+  /* lvh: also under the browser's toolbars, so nothing of the page peeks out below the envelope */
+  .env-stage { width: 100%; height: 100vh; height: 100lvh; aspect-ratio: auto; }
+  .env {
+    inset: 0;
+    aspect-ratio: auto;
+    perspective: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* centred in the visible screen, clear of the branches above and the scroll cue below */
+    padding: 6.5rem 0 6.5rem;
+    padding-bottom: calc(100lvh - 100svh + 6.5rem);
+  }
+  .env::before { display: none; }
+  /* The letter: in place from the start, hidden by the flap and the pocket until they move away. */
+  .env-card-window { position: relative; inset: auto; width: 84%; overflow: visible; }
+  .env-card { position: relative; left: auto; top: auto; width: 100%; height: auto; padding: 8cqw 5cqw 9cqw; }
+  .env-card__lead { font-size: 4.6cqw; }
+  .env-card__names { margin-top: 3cqw; font-size: 12.5cqw; }
+  .env-card__date { margin-top: 3cqw; font-size: 5.6cqw; }
+  .env-actions { position: relative; inset: auto; width: 92%; margin-top: 7cqw; gap: 5%; }
+  .pill { padding: 3cqw; font-size: 4.6cqw; }
+  .env-seal { top: 57%; width: 30%; }
+  .env-title { z-index: 1; inset: 67% 0 auto; height: auto; gap: 2.5cqw; }
+  .env-title__lead { font-size: 9.5cqw; }
+  .env-title__name { font-size: 7.6cqw; }
+  .env-hint { top: calc(100svh - 7.25rem); font-size: 7cqw; }
+  .env-cue { position: absolute; z-index: 8; left: 0; right: 0; top: calc(100svh - 5.5rem); margin: 0; }
+
+  /* opening: the flap folds up, the letter rises, the envelope drops away */
+  .env[data-state="opening"] .env-card { animation: none; }
+  .env[data-state="opening"] .env-flap { animation: flap-fold-away .8s cubic-bezier(.45, 0, .3, 1) .1s both; }
+  .env[data-state="opening"] .env-card-window { animation: letter-rise 1.1s .5s var(--ease) both; }
+  .env[data-state="opening"] .env-pocket { animation: env-away .9s 1.05s cubic-bezier(.55, 0, .75, .2) both; }
+  .env[data-state="opening"] .env-seal {
+    animation: seal-press .45s ease-out, env-away .9s 1.05s cubic-bezier(.55, 0, .75, .2) both;
+  }
+  .env[data-state="opening"] .env-inside { animation: fade-out .6s 1.2s both; }
+  .env[data-state="opening"] .env-actions { animation: fade-in .6s 1.75s both; }
+  .env-root[data-state="opening"] .env-cue { animation: fade-in .6s 2s both; }
+
+  /* open: only the letter and the answer buttons stay */
+  .env[data-state="open"] .env-card { transform: none; }
+  .env[data-state="open"] :is(.env-inside, .env-pocket, .env-flap, .env-seal) { visibility: hidden; }
+}
+@keyframes letter-rise { from { transform: translateY(32svh); } to { transform: none; } }
+/* Slides down out of the first screen and is gone, so it never lies over the sections below. */
+@keyframes env-away {
+  75% { opacity: 1; }
+  to { transform: translateY(105vh); opacity: 0; visibility: hidden; }
+}
+/* Folds up past the top edge and is gone (nothing to see when the page is pulled down). */
+@keyframes flap-fold-away {
+  0% { transform: rotateX(0deg); z-index: 5; }
+  49% { z-index: 5; }
+  50% { z-index: 2; }
+  99% { visibility: visible; }
+  100% { transform: rotateX(180deg); z-index: 2; visibility: hidden; }
+}
+
+/* Until the envelope is opened the page does not scroll. */
+html.is-sealed, html.is-sealed body { overflow: hidden; }
+
 /* ---------- floating decorations ---------- */
 .float { animation: float 7s ease-in-out infinite; }
 .float-alt { animation: float 9s ease-in-out -3s infinite reverse; }
@@ -825,10 +900,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .float, .float-alt, .sway, .env-cue svg, .env[data-state] .env-seal { animation: none !important; }
-  .env[data-state="opening"] .env-flap,
-  .env[data-state="opening"] .env-card,
-  .env[data-state="opening"] .env-actions,
-  .env[data-state="opening"] .env-hint,
+  .env[data-state="opening"] *,
   .env-root[data-state="opening"] .env-title,
   .env-root[data-state="opening"] .env-cue {
     animation-duration: 1ms !important;
