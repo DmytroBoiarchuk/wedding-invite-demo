@@ -204,12 +204,14 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   z-index: 7;
   left: 0;
   right: 0;
-  top: 75%;
-  font: 400 6cqw/1 var(--script);
+  top: 73%;
+  font: 400 6cqw/1.15 var(--script);
   color: rgb(31 29 26 / .85);
   text-align: center;
   pointer-events: none;
 }
+/* Two short lines, so the hint stays inside the fold lines of the pocket */
+.env-hint span { display: block; }
 .env-actions {
   position: absolute;
   z-index: 7;
@@ -329,10 +331,15 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .env-actions { position: relative; inset: auto; width: 92%; margin-top: 7cqw; gap: 5%; }
   .pill { padding: 3cqw; font-size: 4.6cqw; }
   .env-seal { top: 57%; width: 30%; }
-  .env-title { z-index: 1; inset: 67% 0 auto; height: auto; gap: 2.5cqw; }
-  .env-title__lead { font-size: 9.5cqw; }
-  .env-title__name { font-size: 7.6cqw; }
-  .env-hint { top: calc(100svh - 7.25rem); font-size: 7cqw; }
+  /* The fold lines of the artwork run from the corners to two points either side of the seal (x 40% and 61%,
+     y 50%), so the flap above narrows down to the seal and the pocket below widens out from it.
+     The greeting sits in the flap, ending at 34% of the height, where the flap is still 46% wide;
+     the hint sits in the pocket, starting no higher than 67%, where the pocket is already 47% wide. */
+  .env-title { z-index: 1; inset: auto 0 66%; height: auto; gap: 2cqw; }
+  .env-title p { max-width: 42%; }
+  .env-title__lead { font-size: 8cqw; }
+  .env-title__name { font-size: 6.4cqw; }
+  .env-hint { top: 72vh; top: max(67lvh, min(76lvh, calc(100svh - 8rem))); font-size: 5.8cqw; }
   .env-cue { position: absolute; z-index: 8; left: 0; right: 0; top: calc(100svh - 5.5rem); margin: 0; }
 
   /* opening: the flap folds up, the letter rises, the envelope drops away */
@@ -432,18 +439,6 @@ html.is-sealed, html.is-sealed body { overflow: hidden; }
 .dateline i { width: 1.5px; height: 1.05em; background: currentColor; }
 .details__time { margin-top: 1.25rem; font-size: 1.35rem; }
 .details__venue { margin-top: 1.25rem; font-size: 1.35rem; line-height: 1.375; }
-.map-link {
-  display: inline-block;
-  color: inherit;
-  margin-top: .75rem;
-  font-size: .95rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-.map-link:hover { color: var(--accent); }
 
 /* ---------- countdown and calendar ---------- */
 .eyebrow { font-size: .95rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
@@ -519,7 +514,6 @@ html.is-sealed, html.is-sealed body { overflow: hidden; }
 .location__text { margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; }
 .location__text p + p, .location__text .bullets + p { margin-top: .75rem; }
 .location__text .bullets { width: fit-content; max-width: 100%; margin: .75rem auto 0; }
-.location .outline-actions { margin-top: 1.5rem; }
 
 /* ---------- our days together ---------- */
 .days { position: relative; padding: 4rem 1.25rem; text-align: center; }

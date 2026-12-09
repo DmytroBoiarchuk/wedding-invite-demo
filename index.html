@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap&subset=cyrillic" rel="stylesheet">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <!-- Reusable vector pieces: scalloped swatch, heart, and line icons in the hand-drawn style of the artwork -->
@@ -65,7 +65,7 @@
             <button class="env-seal" id="openEnvelope" type="button" aria-label="Открыть приглашение">
               <img src="assets/seal.webp" alt="" width="187" height="194">
             </button>
-            <p class="env-hint">Нажмите на печать, чтобы открыть</p>
+            <p class="env-hint"><span>Нажмите на печать,</span> <span>чтобы открыть</span></p>
             <div class="env-actions">
               <button class="pill pill--primary" type="button" data-choose="yes">Да, с радостью!</button>
               <button class="pill pill--ghost" type="button" data-choose="no">К сожалению, не получится</button>
@@ -97,7 +97,6 @@
         <div class="details__venue">
           <p><b>Пераст, Черногория</b></p>
           <p>Бока-Которский залив</p>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Perast%2C%20Montenegro" target="_blank" rel="noopener noreferrer">Открыть на карте</a>
         </div>
       </div>
     </section>
@@ -180,10 +179,6 @@
           <p>Ближе всего лететь в аэропорт Тиват. Также удобно через Подгорицу или Дубровник.</p>
           <p>Мы подобрали для вас удобные рейсы с прилётом 21-го — так вы успеете отдохнуть с дороги до начала праздника.</p>
           <p>Из аэропорта до Пераста можно добраться на такси или трансфере.</p>
-        </div>
-        <div class="outline-actions">
-          <a class="outline-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Perast%2C%20Montenegro" target="_blank" rel="noopener noreferrer">Открыть карту</a>
-          <a class="outline-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tivat%20Airport&amp;destination=Perast%2C%20Montenegro" target="_blank" rel="noopener noreferrer">Маршрут из аэропорта</a>
         </div>
       </div>
     </section>
@@ -369,6 +364,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
