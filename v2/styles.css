@@ -12,7 +12,7 @@
   --veil: linear-gradient(rgb(154 123 110 / .47), rgb(154 123 110 / .47));
   --head: "Great Vibes", cursive;
   --script: "Great Vibes", cursive;
-  --hand: "Bad Script", cursive;
+  --hand: "MiamaNuevaMedium", "Great Vibes", cursive;
   --body: "Great Vibes", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
   --form: "Philosopher", "Trebuchet MS", sans-serif;
@@ -77,8 +77,11 @@ a { color: inherit; }
   background-blend-mode: multiply;
   text-align: center;
 }
-.intro__inner { max-width: 48rem; margin-inline: auto; font: 400 clamp(1.3rem, 5vw, 1.8rem)/1.6 var(--hand); }
-.intro__inner p + p { margin-top: .5rem; }
+/* as in the mockup: wide lines of a small quill hand, roomy line spacing, no gaps between paragraphs */
+.intro__inner { max-width: 74.5rem; margin-inline: auto; font: italic 400 1.25rem/1.75 var(--hand); letter-spacing: .01em; word-spacing: .15em; }
+@media (min-width: 880px) {
+  .intro__inner { font-size: min(1.7rem, 2.25vw); line-height: 2.05; }
+}
 
 /* ---------- 3. venue in the lace frame ---------- */
 .venue { padding: 3.5rem 1rem 0; }
