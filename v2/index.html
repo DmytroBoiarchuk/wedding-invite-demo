@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Олеся и Андрис — приглашение на свадьбу</title>
+  <meta name="description" content="Приглашение на свадьбу Олеси и Андриса в Черногории: три дня вместе, как добраться, где остановиться и анкета гостя.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#EFDAD7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EFDAD7'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-style='italic' font-size='26' fill='%23323232' text-anchor='middle'%3EО%26А%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 22">
+      <path fill="currentColor" d="M12 21.2C5.6 16.4 1 12.5 1 7.4 1 3.9 3.7 1.2 7 1.2c2.1 0 3.8 1.1 5 2.8 1.2-1.7 2.9-2.8 5-2.8 3.3 0 6 2.7 6 6.2 0 5.1-4.6 9-11 13.8z"/>
+    </symbol>
+    <symbol id="divider" viewBox="0 0 460 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M6 12h164M290 12h164"/>
+        <path d="M230 3l9 9-9 9-9-9z"/>
+      </g>
+      <circle cx="5" cy="12" r="2.6" fill="currentColor"/><circle cx="455" cy="12" r="2.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="divider-3" viewBox="0 0 460 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M6 12h150M304 12h150"/>
+        <path d="M230 1l11 11-11 11-11-11z"/>
+        <path d="M195 7l5 5-5 5-5-5zM265 7l5 5-5 5-5-5z"/>
+      </g>
+      <circle cx="5" cy="12" r="2.6" fill="currentColor"/><circle cx="455" cy="12" r="2.6" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <!-- 1. Photo with the names -->
+    <header class="hero">
+      <h1 class="hero__names">
+        <span class="hero__name hero__name--1">Олеся</span>
+        <span class="hero__and">и</span>
+        <span class="hero__name hero__name--2">Андрис</span>
+      </h1>
+    </header>
+
+    <!-- 2. Personal greeting -->
+    <section class="intro" aria-label="Приглашение">
+      <div class="intro__inner reveal">
+        <p class="intro__greeting"><span data-greeting>Дорогие Оля и Серёжа</span>!</p>
+        <p>С большой радостью и теплом приглашаем вас разделить с нами один из самых важных дней нашей жизни — нашу свадьбу в Черногории, на берегу Бока-Которского залива.</p>
+        <p>Вы — самые близкие и дорогие нам люди, и без вас этот день не был бы полным. Мы очень хотим, чтобы эти дни стали для вас не только праздником, но и настоящим маленьким путешествием: море, горы, солнце и мы все вместе.</p>
+      </div>
+    </section>
+
+    <!-- 3. Venue in a lace frame -->
+    <section class="venue" aria-labelledby="venue-title">
+      <div class="lace reveal">
+        <h2 class="title venue__title" id="venue-title">Свадебные детали</h2>
+        <img class="venue__hotel" src="assets/hotel.webp" alt="Heritage Grand Perast — Smekja Palace" width="641" height="582">
+        <a class="pill" href="#days">Узнать детали</a>
+      </div>
+      <svg class="divider divider--wide" aria-hidden="true"><use href="#divider-3"/></svg>
+    </section>
+
+    <!-- 4. Countdown and calendar -->
+    <section class="countdown" aria-labelledby="cd-title">
+      <div class="reveal">
+        <p class="eyebrow" id="cd-title">До нашего «да»</p>
+        <div class="ovals" role="timer" aria-live="off">
+          <div class="oval"><span data-cd="d">000</span><small data-cd-label="d">дней</small></div>
+          <i class="star" aria-hidden="true">✦</i>
+          <div class="oval"><span data-cd="h">00</span><small data-cd-label="h">часов</small></div>
+          <i class="star" aria-hidden="true">✦</i>
+          <div class="oval"><span data-cd="m">00</span><small data-cd-label="m">минут</small></div>
+          <i class="star" aria-hidden="true">✦</i>
+          <div class="oval"><span data-cd="s">00</span><small data-cd-label="s">секунд</small></div>
+        </div>
+        <p class="countdown__date">23 сентября 2027 в 16:00</p>
+        <div class="cal">
+          <a class="ghost-btn" id="gcal" target="_blank" rel="noopener noreferrer">Google Календарь</a>
+          <button class="ghost-btn" type="button" id="ics">Apple / Outlook</button>
+        </div>
+      </div>
+      <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+    </section>
+
+    <!-- 5. Our days together and the map -->
+    <section class="days" id="days" aria-labelledby="days-title">
+      <h2 class="title reveal" id="days-title">Наши Дни Вместе</h2>
+      <ul class="days__list">
+        <li class="reveal">
+          <h3><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>22 сентября — Вечер встречи</h3>
+          <p>Тёплый ужин, чтобы обнять вас после дороги, познакомиться и неспешно начать наш праздник.</p>
+        </li>
+        <li class="reveal">
+          <h3><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>23 сентября — День свадьбы</h3>
+          <p>Самый главный день, который мы очень ждём провести рядом с вами.</p>
+        </li>
+        <li class="reveal">
+          <h3><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>24 сентября — Второй день</h3>
+          <p>Лёгкий, спокойный день, чтобы ещё немного побыть вместе.</p>
+        </li>
+      </ul>
+      <p class="days__place reveal">Место: Пераст, Черногория</p>
+      <div class="map reveal">
+        <iframe src="https://maps.google.com/maps?q=Perast%2C%20Montenegro&amp;z=15&amp;output=embed" title="Карта: Пераст, Черногория" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <div class="textured">
+      <!-- 6. How to get there -->
+      <section class="travel" id="travel" aria-labelledby="travel-title">
+        <h2 class="title reveal" id="travel-title">Как Добраться?</h2>
+        <div class="travel__body">
+          <div class="travel__text reveal">
+            <p>Ближе всего лететь в аэропорт Тиват. Также удобно через Подгорицу или Дубровник.</p>
+            <p>Мы подобрали для вас удобные рейсы с прилётом 21-го — так вы успеете отдохнуть с дороги до начала праздника.</p>
+          </div>
+          <svg class="plane" viewBox="0 0 420 330" aria-hidden="true">
+            <path class="plane__path" d="M40 300 C 120 300, 210 250, 205 175 C 200 105, 120 105, 128 160 C 136 215, 250 230, 330 170 C 395 120, 380 45, 300 30 C 250 22, 210 35, 180 52"/>
+            <path class="plane__icon" transform="translate(150 66) rotate(-32) scale(1.5)" d="M21 0c-1 0-2 .5-2.7 1.2L13.4 6 2.6 3 .5 5.1l8.8 5.4-4.6 4.6-3-.4L0 16.4l4.1 2.4 2.4 4.1 1.7-1.7-.4-3 4.6-4.6 5.4 8.8 2.1-2.1-3-10.8 4.8-4.9C22.5 3.9 23 3 23 2c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </div>
+        <p class="travel__transfer reveal">Из аэропорта до Пераста можно добраться на такси или трансфере.</p>
+      </section>
+
+      <!-- 7. Where to stay -->
+      <section class="stay" id="stay" aria-labelledby="stay-title">
+        <h2 class="title reveal" id="stay-title">Где Остановиться?</h2>
+        <div class="stay__grid">
+          <figure class="stay__photo reveal">
+            <img src="assets/stay.webp" alt="" width="800" height="1168" loading="lazy">
+            <img class="stay__key" src="assets/key.webp" alt="" width="400" height="394" loading="lazy">
+          </figure>
+          <div class="stay__text reveal">
+            <p>Мы очень хотим, чтобы эти дни стали для вас настоящим отдыхом, поэтому подобрали уютное место рядом с праздником.</p>
+            <p>Можно приехать на все три дня (22–24) или на два (22–23) — как вам удобнее.</p>
+            <p>Просто отметьте в форме ниже, что хотели бы остановиться там, — наш координатор сам свяжется с вами, поможет с бронированием и ответит на все вопросы.</p>
+            <p>А если вам больше по душе другое место — выбирайте смело! В Перасте и вокруг много чудесных гостиниц, их легко забронировать, например, через Booking. Главное — что вы будете рядом с нами ❤️</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. Dress code: fabrics of the palette -->
+    <section class="dress" id="dress" aria-labelledby="dress-title">
+      <h2 class="title reveal" id="dress-title">Дресс-Код</h2>
+      <ul class="fabrics reveal" aria-label="Цвета праздника: чёрный, айвори, розовый, шоколадный">
+        <li><img src="assets/fabric-1.webp" alt="" width="420" height="420" loading="lazy"></li>
+        <li><img src="assets/fabric-2.webp" alt="" width="420" height="420" loading="lazy"></li>
+        <li><img src="assets/fabric-3.webp" alt="" width="420" height="420" loading="lazy"></li>
+        <li><img src="assets/fabric-4.webp" alt="" width="420" height="420" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- 9. Gifts -->
+    <section class="gifts" id="gifts" aria-labelledby="gifts-title">
+      <h2 class="title reveal" id="gifts-title">О подарках</h2>
+      <div class="arches reveal" aria-hidden="true">
+        <img src="assets/gift-1.webp" alt="" width="520" height="650" loading="lazy">
+        <img src="assets/gift-2.webp" alt="" width="520" height="780" loading="lazy">
+        <img src="assets/gift-3.webp" alt="" width="520" height="694" loading="lazy">
+      </div>
+      <div class="gifts__text reveal">
+        <p>Самый большой подарок для нас — это вы рядом с нами в этот день.</p>
+        <p>Мы знаем, что дорога до Черногории — это целое путешествие, и бесконечно ценим, что вы решитесь на него ради нас. Пожалуйста, не думайте о подарках: приезжайте, отдыхайте, гуляйте по старинным улочкам, купайтесь в море и наслаждайтесь каждым мгновением. Пусть эти дни станут маленьким отпуском и для вас — а мы будем счастливы, что вы с нами.</p>
+      </div>
+    </section>
+
+    <!-- 10. Good to know -->
+    <section class="tips" id="tips" aria-labelledby="tips-title">
+      <h2 class="title reveal" id="tips-title">Полезно знать</h2>
+      <ul class="tips__list">
+        <li class="reveal">Возьмите с собой удобную обувь — в Перасте каменные улочки и лестницы</li>
+        <li class="reveal">Перед поездкой проверьте, пожалуйста, срок действия документов для въезда</li>
+        <li class="reveal">По любым вопросам можно писать нашему координатору
+          <button class="ghost-btn ghost-btn--light" type="button" data-demo-link>Написать координатору</button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 11. Guest form -->
+    <section class="rsvp textured" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="rsvp__head reveal">
+        <h2 class="title" id="rsvp-title">Расскажите нам о себе</h2>
+        <p class="rsvp__intro">Будем очень благодарны, если вы ответите — так мы сможем всё подготовить с любовью и вниманием к каждому.</p>
+      </div>
+
+      <div class="rsvp__card">
+        <h3 class="rsvp__heading">RSVP</h3>
+        <form id="rsvpForm" novalidate>
+          <fieldset class="field" data-required="attending">
+            <legend class="label">Сможете ли вы быть с нами?<b class="req">*</b></legend>
+            <label class="opt"><input type="radio" name="attending" value="yes"><span>Да, с радостью!</span></label>
+            <label class="opt"><input type="radio" name="attending" value="no"><span>К сожалению, не получится</span></label>
+            <p class="field__error" hidden>Пожалуйста, выберите вариант</p>
+          </fieldset>
+
+          <fieldset class="field" data-show="yes" data-required="days" hidden>
+            <legend class="label">В какие дни вы будете с нами?<b class="req">*</b></legend>
+            <label class="opt"><input type="checkbox" name="days" value="22 — вечер встречи"><span>22 — вечер встречи</span></label>
+            <label class="opt"><input type="checkbox" name="days" value="23 — свадьба"><span>23 — свадьба</span></label>
+            <label class="opt"><input type="checkbox" name="days" value="24 — второй день"><span>24 — второй день</span></label>
+            <p class="field__error" hidden>Отметьте хотя бы один день</p>
+          </fieldset>
+
+          <div class="field" data-show="yes" data-seats data-required="adults" hidden>
+            <label class="label" for="adults">Сколько вас будет? Взрослых:<b class="req">*</b></label>
+            <input class="input input--short" id="adults" name="adults" type="number" inputmode="numeric" min="1" step="1">
+            <p class="field__hint" id="adultsHint"></p>
+            <p class="field__error" hidden></p>
+          </div>
+
+          <div class="field" data-show="yes" hidden>
+            <label class="label" for="kids">Будут ли с вами дети? Сколько и сколько им лет:</label>
+            <input class="input" id="kids" name="kids" type="text" maxlength="200">
+          </div>
+
+          <fieldset class="field" data-show="yes" hidden>
+            <legend class="label">Где вы планируете остановиться?</legend>
+            <label class="opt"><input type="radio" name="stay" value="Найду место сам(а)"><span>Найду место сам(а)</span></label>
+            <label class="opt"><input type="radio" name="stay" value="В рекомендованном отеле"><span>В рекомендованном отеле — помогите, пожалуйста, с бронированием</span></label>
+          </fieldset>
+
+          <fieldset class="field" data-show="yes" data-show-if="stay=В рекомендованном отеле" data-required="stayDays" hidden>
+            <legend class="label">На какие дни?<b class="req">*</b></legend>
+            <label class="opt"><input type="radio" name="stayDays" value="22–24"><span>22–24</span></label>
+            <label class="opt"><input type="radio" name="stayDays" value="22–23"><span>22–23</span></label>
+            <p class="field__error" hidden>Выберите дни, чтобы мы забронировали номер</p>
+          </fieldset>
+
+          <div class="field" data-show="yes" hidden>
+            <label class="label" for="arrival">Когда вы прилетаете? (если уже знаете)</label>
+            <input class="input" id="arrival" name="arrival" type="text" maxlength="200">
+          </div>
+
+          <div class="field" data-show="yes" hidden>
+            <label class="label" for="food">Есть ли у вас аллергии или особенности в питании?</label>
+            <input class="input" id="food" name="food" type="text" maxlength="500">
+          </div>
+
+          <div class="field" data-show="yes" hidden>
+            <label class="label" for="music">Какую музыку вы любите?</label>
+            <input class="input" id="music" name="music" type="text" maxlength="200">
+          </div>
+
+          <div class="field" data-show="yes" hidden>
+            <label class="label" for="song">Под какую песню вы точно выйдете танцевать? Добавим её в наш плейлист 🎶</label>
+            <input class="input" id="song" name="song" type="text" maxlength="200">
+          </div>
+
+          <div class="field" data-show="always" hidden>
+            <label class="label" for="wish">Тёплые слова или вопросы для нас (по желанию)</label>
+            <textarea class="input" id="wish" name="wish" rows="3" maxlength="1000"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden>Проверьте, пожалуйста, отмеченные поля.</p>
+
+          <div class="rsvp__submit" data-show="always" hidden>
+            <button class="submit" type="submit">Готово ❤️</button>
+            <button class="text-btn" type="button" id="cancelEdit" hidden>Отмена</button>
+          </div>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <p class="thanks__text" id="thanksText"></p>
+          <div class="thanks__box">
+            <p class="thanks__answer" id="thanksAnswer"></p>
+            <dl id="thanksSummary"></dl>
+          </div>
+          <button class="submit" type="button" id="editAnswer">Изменить ответ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Closing words over a photo, with the monogram -->
+    <footer class="closing">
+      <div class="closing__inner reveal">
+        <p class="closing__line">Мы с нетерпением ждём встречи с вами в Черногории!</p>
+        <p class="closing__love">С любовью,</p>
+        <p class="closing__names">Олеся и Андрис</p>
+        <div class="monogram" aria-hidden="true">
+          <img class="monogram__frame" src="assets/mono-frame.webp" alt="" width="440" height="566" loading="lazy">
+          <img class="monogram__letters" src="assets/mono.webp" alt="" width="198" height="181" loading="lazy">
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Demo controls: not part of a real invitation -->
+  <aside class="demo" id="demo" aria-label="Демо-панель">
+    <button class="demo__toggle" type="button" id="demoToggle" aria-expanded="false">Демо</button>
+    <div class="demo__panel" id="demoPanel" hidden>
+      <p>Каждый гость получает свою ссылку с личным обращением. Посмотреть как:</p>
+      <select id="demoGuest" aria-label="Выбрать гостя"></select>
+      <button class="text-btn" type="button" id="demoReset">Сбросить мой ответ</button>
+      <p class="demo__note">Ответы в демо сохраняются только в этом браузере.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
