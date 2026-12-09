@@ -899,7 +899,7 @@ html.is-sealed, html.is-sealed body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .float-alt, .sway, .env-cue svg, .env[data-state] .env-seal { animation: none !important; }
+  .float, .float-alt, .sway, .env-cue svg, .env[data-state="closed"] .env-seal { animation: none !important; }
   .env[data-state="opening"] *,
   .env-root[data-state="opening"] .env-title,
   .env-root[data-state="opening"] .env-cue {

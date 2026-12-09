@@ -69,7 +69,7 @@
   }
   // Older iPhones scroll the page with a finger even when it is overflow: hidden.
   document.addEventListener("touchmove", function (e) {
-    if (envelopeState() === "closed" && !e.target.closest(".demo")) e.preventDefault();
+    if (envelopeState() === "closed" && e.touches.length === 1 && !e.target.closest(".demo")) e.preventDefault();
   }, { passive: false });
   function envelopeState() { return envelope.getAttribute("data-state"); }
 
