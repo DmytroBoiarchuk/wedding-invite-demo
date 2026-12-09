@@ -3,14 +3,14 @@
   "use strict";
 
   // In the real product each guest gets a secret link and these come from the server.
+  // to: "для …" on the envelope; you: "приглашаем …"; with: "встречи с …".
   var GUESTS = {
-    "olya-seryozha": { label: "Оля и Серёжа (2 места)", greeting: "Дорогие Оля и Серёжа", to: "Оли и Серёжи", you: "вас", seats: 2, people: ["Оля", "Серёжа"] },
-    "babushka-valya": { label: "Бабушка Валя (1 место)", greeting: "Дорогая бабушка Валя", to: "любимой бабушки Вали", you: "тебя", seats: 1 },
-    "maksim": { label: "Максим (1 место, +1)", greeting: "Дорогой Максим", to: "Максима", you: "тебя", seats: 2, single: true, people: ["Максим", "Твоя пара (+1)"] },
-    "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
+    "olya-seryozha": { label: "Оля и Серёжа (2 места)", greeting: "Дорогие Оля и Серёжа", to: "Оли и Серёжи", you: "вас", with: "вами", seats: 2, people: ["Оля", "Серёжа"] },
+    "babushka-valya": { label: "Бабушка Валя (1 место)", greeting: "Дорогая бабушка Валя", to: "любимой бабушки Вали", you: "тебя", with: "тобой", seats: 1 },
+    "maksim": { label: "Максим (1 место, +1)", greeting: "Дорогой Максим", to: "Максима", you: "тебя", with: "тобой", seats: 2, single: true, people: ["Максим", "Твоя пара (+1)"] },
+    "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", with: "вами", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
-  var WEDDING = { start: new Date(2027, 8, 11, 15, 0, 0), end: new Date(2027, 8, 11, 23, 59, 0) };
 
   var params = new URLSearchParams(location.search);
   // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
@@ -19,6 +19,7 @@
   var guest = GUESTS[guestKey];
   var plural = guest.seats > 1 && !guest.single;
   var storeKey = "wedding-demo-rsvp:" + guestKey;
+  var envelopeKey = "wedding-demo-envelope:" + guestKey;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -47,116 +48,43 @@
   $$("[data-to]").forEach(function (el) { el.textContent = guest.to; });
   $$("[data-you]").forEach(function (el) { el.textContent = guest.you; });
   if (plural) $$("[data-plural]").forEach(function (el) { el.textContent = el.getAttribute("data-plural"); });
-  document.title = guest.greeting + " — приглашение на свадьбу Анны и Петра";
+  document.title = guest.greeting + " — приглашение на свадьбу Александры и Владимира";
 
   // ---------- Envelope ----------
-  var intro = $("#intro");
+  // closed → (click) opening: CSS lifts the flap, slides the card out and shows the answer buttons.
+  // open: already opened earlier in this tab, drawn in its final state without animation.
+  var envRoot = $("#envRoot");
   var envelope = $("#envelope");
-  var opened = false;
+  var seal = $("#openEnvelope");
+  var cue = $(".env-cue");
 
-  function reveal() {
-    document.body.classList.add("is-revealed");
+  function setEnvelope(state) {
+    envRoot.setAttribute("data-state", state);
+    envelope.setAttribute("data-state", state);
+    seal.disabled = state !== "closed";
+    cue.tabIndex = state === "closed" ? -1 : 0;
   }
-  function openEnvelope() {
-    if (opened) return;
-    opened = true;
-    envelope.classList.add("is-open");
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(function () {
-      intro.classList.add("is-gone");
-      document.body.classList.remove("is-locked");
-      reveal();
-    }, reduce ? 50 : 1900);
-    setTimeout(function () { intro.remove(); }, reduce ? 200 : 2800);
-  }
+  function envelopeState() { return envelope.getAttribute("data-state"); }
 
-  // Skip the envelope when landing on a section link or after a reload in the same tab.
   var seen = false;
-  try { seen = sessionStorage.getItem("wedding-demo-opened") === guestKey; } catch (e) { /* ignore */ }
-  if (seen || location.hash) {
-    intro.remove();
-    reveal();
-  } else {
-    document.body.classList.add("is-locked");
-    // One handler for the whole envelope: a tap anywhere on it (or Enter on the seal button) opens it.
-    envelope.addEventListener("click", function () {
-      try { sessionStorage.setItem("wedding-demo-opened", guestKey); } catch (e) { /* ignore */ }
-      openEnvelope();
-    });
-  }
+  try { seen = sessionStorage.getItem(envelopeKey) === "1"; } catch (e) { /* ignore */ }
+  setEnvelope(seen || location.hash ? "open" : "closed");
 
-  // ---------- Reveal on scroll ----------
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    $$(".reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  // ---------- Countdown ----------
-  var cd = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
-  function pad(n) { return n < 10 ? "0" + n : String(n); }
-  function tick() {
-    var diff = Math.max(0, WEDDING.start.getTime() - Date.now());
-    var s = Math.floor(diff / 1000);
-    cd.d.textContent = String(Math.floor(s / 86400));
-    cd.h.textContent = pad(Math.floor((s % 86400) / 3600));
-    cd.m.textContent = pad(Math.floor((s % 3600) / 60));
-    cd.s.textContent = pad(s % 60);
-  }
-  tick();
-  setInterval(tick, 1000);
-
-  // ---------- Calendar ----------
-  function stamp(d) {
-    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
-  }
-  var calTitle = "Свадьба Анны и Петра";
-  var calPlace = "Загородный клуб «Оливковая роща»";
-  var calText = "Сбор гостей в 15:00. Дресс-код: природные оттенки.";
-  $("#gcal").href =
-    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" + encodeURIComponent(calTitle) +
-    "&dates=" + stamp(WEDDING.start) + "/" + stamp(WEDDING.end) +
-    "&details=" + encodeURIComponent(calText) +
-    "&location=" + encodeURIComponent(calPlace);
-  $("#ics").addEventListener("click", function () {
-    var ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-demo//RU", "CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT",
-      "UID:anna-petr-20270911@wedding-demo",
-      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), // UTC, ends with Z
-      "DTSTART:" + stamp(WEDDING.start),
-      "DTEND:" + stamp(WEDDING.end),
-      "SUMMARY:" + calTitle,
-      "LOCATION:" + calPlace,
-      "DESCRIPTION:" + calText,
-      "END:VEVENT", "END:VCALENDAR"
-    ].join("\r\n");
-    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "svadba-anna-petr.ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  // A tap anywhere on the envelope (or Enter on the seal button) opens it.
+  envelope.addEventListener("click", function () {
+    if (envelopeState() !== "closed") return;
+    try { sessionStorage.setItem(envelopeKey, "1"); } catch (e) { /* ignore */ }
+    setEnvelope("opening");
   });
 
   // ---------- RSVP ----------
   var form = $("#rsvpForm");
   var thanks = $("#thanks");
   var cancelBtn = $("#cancelEdit");
+  var formError = $("#formError");
+  var attendingField = $('input[name="attending"]', form).closest(".field");
   var people = guest.people || [];
   var LABELS = {
-    people: "Кто придёт",
     food: "Ограничения в еде",
     drinks: "Напитки",
     transfer: "Трансфер",
@@ -165,27 +93,25 @@
     wish: "Пожелание"
   };
 
-  // One checkbox per invited person. Everyone starts ticked (form.reset() returns to that); guests untick who can't come.
-  var CHECK_SVG = '<svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1"/></svg>';
+  // One bar per invited person. Everyone starts ticked (form.reset() returns to that); guests untick who can't come.
   people.forEach(function (name) {
     var label = document.createElement("label");
-    label.className = "person";
+    label.className = "bar";
     var input = document.createElement("input");
     input.type = "checkbox";
     input.name = "people";
     input.value = name;
     input.defaultChecked = true;
-    var box = document.createElement("span");
-    box.className = "person__box";
-    box.innerHTML = CHECK_SVG;
+    var tick = document.createElement("i");
+    tick.className = "tick";
     var title = document.createElement("span");
     title.className = "person__name";
     title.textContent = name;
-    var state = document.createElement("span");
+    var state = document.createElement("small");
     state.className = "person__state";
     state.setAttribute("aria-hidden", "true");
     label.appendChild(input);
-    label.appendChild(box);
+    label.appendChild(tick);
     label.appendChild(title);
     label.appendChild(state);
     $("#peopleList").appendChild(label);
@@ -196,6 +122,12 @@
     return checked ? checked.value : null;
   }
 
+  function setError(field, on) {
+    field.classList.toggle("has-error", on);
+    var err = $(".field__error", field);
+    if (err) err.hidden = !on;
+  }
+
   function updateVisibility() {
     var a = attendingValue();
     $$("[data-show]", form).forEach(function (el) {
@@ -204,15 +136,11 @@
       if (el.hasAttribute("data-seats") && !people.length) show = false;
       el.hidden = !show;
     });
-    if (a) $("#err-attending").hidden = true;
   }
 
   function clearErrors() {
-    $$(".field.has-error", form).forEach(function (el) {
-      el.classList.remove("has-error");
-      var err = $(".field__error", el);
-      if (err) err.hidden = true;
-    });
+    $$(".field.has-error", form).forEach(function (el) { setError(el, false); });
+    formError.hidden = true;
   }
 
   function collect() {
@@ -251,22 +179,28 @@
   function showThanks(data) {
     form.hidden = true;
     thanks.hidden = false;
-    $("#thanksTitle").textContent = data.attending ? "Ура, до встречи!" : "Очень жаль!";
     $("#thanksText").textContent = data.attending
-      ? "Спасибо, что ответили. Мы уже ждём " + guest.you + " в нашем оливковом саду."
-      : "Спасибо, что предупредили. Будем скучать и обязательно поднимем бокал за " + guest.you + ".";
-    var summary = $("#thanksSummary");
-    summary.innerHTML = "";
-    var rows = [["Ответ", data.attending ? (plural ? "придём" : "приду") : (plural ? "не сможем" : "не смогу")]];
+      ? "Спасибо! Мы очень ждём встречи с " + guest.with + "."
+      : "Очень жаль! Будем скучать и обязательно поднимем бокал за " + guest.you + ".";
+
+    var going = data.answers.people || [];
+    var answer = data.attending ? (plural ? "придём" : "приду") : (plural ? "не сможем прийти" : "не смогу прийти");
+    if (data.attending && guest.seats > 1 && going.length) answer += " (" + going.length + " чел.)";
+    $("#thanksAnswer").textContent = "Ваш ответ: " + answer;
+
+    var rows = [];
+    if (data.attending && going.length) {
+      rows.push(["Придут", going.join(", ")]);
+      var absent = people.filter(function (name) { return going.indexOf(name) === -1; });
+      if (absent.length) rows.push(["Не смогут", absent.join(", ")]);
+    }
     Object.keys(LABELS).forEach(function (key) {
       var v = data.answers[key];
       if (v === undefined) return;
       rows.push([LABELS[key], Array.isArray(v) ? v.join(", ") : v]);
-      if (key === "people") {
-        var absent = people.filter(function (name) { return v.indexOf(name) === -1; });
-        if (absent.length) rows.push(["Не смогут", absent.join(", ")]);
-      }
     });
+    var summary = $("#thanksSummary");
+    summary.innerHTML = "";
     rows.forEach(function (row) {
       var wrap = document.createElement("div");
       var dt = document.createElement("dt");
@@ -293,17 +227,16 @@
   form.addEventListener("change", function (e) {
     if (e.target.name === "attending") updateVisibility();
     var field = e.target.closest(".field");
-    if (field && field.classList.contains("has-error")) {
-      field.classList.remove("has-error");
-      $(".field__error", field).hidden = true;
-    }
+    if (field && field.classList.contains("has-error")) setError(field, false);
+    if (!$(".field.has-error", form)) formError.hidden = true;
   });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     clearErrors();
     if (!attendingValue()) {
-      $("#err-attending").hidden = false;
+      setError(attendingField, true);
+      attendingField.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     var data = collect();
@@ -311,10 +244,8 @@
       return !field.hidden && !data.answers[field.getAttribute("data-required")];
     });
     if (missing.length) {
-      missing.forEach(function (field) {
-        field.classList.add("has-error");
-        $(".field__error", field).hidden = false;
-      });
+      missing.forEach(function (field) { setError(field, true); });
+      formError.hidden = false;
       missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -331,16 +262,18 @@
     showForm(true);
   });
   cancelBtn.addEventListener("click", function () {
+    clearErrors();
     var saved = storageGet();
     if (saved) showThanks(saved);
   });
 
-  // First-screen buttons: preselect the answer, open the form and scroll to it. Nothing is sent yet.
+  // Buttons on the opened envelope: preselect the answer, open the form and scroll to it. Nothing is sent yet.
   $$("[data-choose]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var value = btn.getAttribute("data-choose");
       var saved = storageGet();
       if (saved) fill(saved);
+      clearErrors();
       $('input[name="attending"][value="' + value + '"]', form).checked = true;
       updateVisibility();
       showForm(Boolean(saved));
@@ -361,7 +294,7 @@
   function confetti() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var host = $("#confetti");
-    var colors = ["#8E2A2E", "#5F6B3F", "#A3AD84", "#D8C3A0", "#B4664A", "#F5F0E6"];
+    var colors = ["#C5D0DA", "#F6C4D6", "#FBDFCB", "#A3AD84", "#FFFFFF", "#5D4D49"];
     for (var n = 0; n < 70; n++) {
       var piece = document.createElement("i");
       piece.style.left = Math.random() * 100 + "vw";
@@ -405,9 +338,15 @@
   $("#demoReset").addEventListener("click", function () {
     storageClear();
     form.reset();
+    clearErrors();
     updateVisibility();
     showForm(false);
     toast("Ответ сброшен — можно заполнить анкету заново");
     scrollToRsvp();
+  });
+  $("#demoEnvelope").addEventListener("click", function () {
+    try { sessionStorage.removeItem(envelopeKey); } catch (e) { /* ignore */ }
+    setEnvelope("closed");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
