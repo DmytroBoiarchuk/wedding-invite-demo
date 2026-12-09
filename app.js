@@ -11,7 +11,8 @@
     "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", with: "вами", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
-  var WEDDING = { start: new Date(2027, 7, 20, 15, 0, 0), end: new Date(2027, 7, 20, 23, 59, 0) };
+  // The wedding day starts at 16:00 in Perast (UTC+2 in summer); the celebration lasts 22–24 August.
+  var WEDDING = { start: new Date(Date.UTC(2027, 7, 23, 14, 0, 0)), firstDay: "20270822", dayAfterLast: "20270825" };
 
   var params = new URLSearchParams(location.search);
   // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
@@ -19,7 +20,7 @@
   var guestKey = Object.prototype.hasOwnProperty.call(GUESTS, rawKey) ? rawKey : DEFAULT_GUEST;
   var guest = GUESTS[guestKey];
   var plural = guest.seats > 1 && !guest.single;
-  var storeKey = "wedding-demo-rsvp:" + guestKey;
+  var storeKey = "wedding-demo-rsvp-v2:" + guestKey; // v2: new questions
   var envelopeKey = "wedding-demo-envelope:" + guestKey;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -49,7 +50,7 @@
   $$("[data-to]").forEach(function (el) { el.textContent = guest.to; });
   $$("[data-you]").forEach(function (el) { el.textContent = guest.you; });
   if (plural) $$("[data-plural]").forEach(function (el) { el.textContent = el.getAttribute("data-plural"); });
-  document.title = guest.greeting + " — приглашение на свадьбу Александры и Владимира";
+  document.title = guest.greeting + " — приглашение на свадьбу Олеси и Андриса";
 
   // ---------- Envelope ----------
   // closed → (click) opening: CSS lifts the flap, slides the card out and shows the answer buttons.
@@ -113,35 +114,33 @@
   setInterval(tick, 1000);
 
   // ---------- Calendar ----------
-  function stamp(d) {
-    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
-  }
-  var calTitle = "Свадьба Александры и Владимира";
-  var calPlace = "Ларана Гарден, Садовая улица, 12";
-  var calText = "Сбор гостей в 15:00. Дресс-код: коктейльный.";
+  // All three days as one all-day event, so there is no time zone to get wrong.
+  var calTitle = "Свадьба Олеси и Андриса";
+  var calPlace = "Пераст, Черногория";
+  var calText = "22 — вечер встречи, 23 — свадьба, 24 — второй день.";
   $("#gcal").href =
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent(calTitle) +
-    "&dates=" + stamp(WEDDING.start) + "/" + stamp(WEDDING.end) +
+    "&dates=" + WEDDING.firstDay + "/" + WEDDING.dayAfterLast +
     "&details=" + encodeURIComponent(calText) +
     "&location=" + encodeURIComponent(calPlace);
   $("#ics").addEventListener("click", function () {
     var ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-demo//RU", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:alexandra-vladimir-20270820@wedding-demo",
+      "UID:olesya-andris-20270822@wedding-demo",
       "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), // UTC, ends with Z
-      "DTSTART:" + stamp(WEDDING.start),
-      "DTEND:" + stamp(WEDDING.end),
+      "DTSTART;VALUE=DATE:" + WEDDING.firstDay,
+      "DTEND;VALUE=DATE:" + WEDDING.dayAfterLast,
       "SUMMARY:" + calTitle,
       "LOCATION:" + calPlace.replace(/,/g, "\\,"),
-      "DESCRIPTION:" + calText,
+      "DESCRIPTION:" + calText.replace(/,/g, "\\,"),
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     var a = document.createElement("a");
     a.href = url;
-    a.download = "svadba-aleksandra-vladimir.ics";
+    a.download = "svadba-olesya-andris.ics";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -156,12 +155,15 @@
   var attendingField = $('input[name="attending"]', form).closest(".field");
   var people = guest.people || [];
   var LABELS = {
-    food: "Ограничения в еде",
-    drinks: "Напитки",
-    transfer: "Трансфер",
+    days: "Дни",
+    kids: "Дети",
+    stay: "Где остановитесь",
+    stayDays: "Дни в отеле",
+    arrival: "Прилёт",
+    food: "Питание",
+    music: "Любимая музыка",
     song: "Песня для танцпола",
-    stream: "Онлайн-трансляция",
-    wish: "Пожелание"
+    wish: "Тёплые слова"
   };
 
   // One bar per invited person. Everyone starts ticked (form.reset() returns to that); guests untick who can't come.
@@ -199,12 +201,22 @@
     if (err) err.hidden = !on;
   }
 
+  // data-show-if="name=value": shown only when that option is picked in an earlier question.
+  function picked(name, value) {
+    return $$('[name="' + name + '"]', form).some(function (input) { return input.checked && input.value === value; });
+  }
+
   function updateVisibility() {
     var a = attendingValue();
     $$("[data-show]", form).forEach(function (el) {
       var when = el.getAttribute("data-show");
       var show = a !== null && (when === "always" || when === a);
       if (el.hasAttribute("data-seats") && !people.length) show = false;
+      var cond = el.getAttribute("data-show-if");
+      if (show && cond) {
+        var eq = cond.indexOf("=");
+        show = picked(cond.slice(0, eq), cond.slice(eq + 1));
+      }
       el.hidden = !show;
     });
   }
@@ -296,7 +308,7 @@
   }
 
   form.addEventListener("change", function (e) {
-    if (e.target.name === "attending") updateVisibility();
+    if (e.target.type === "radio" || e.target.type === "checkbox") updateVisibility();
     var field = e.target.closest(".field");
     if (field && field.classList.contains("has-error")) setError(field, false);
     if (!$(".field.has-error", form)) formError.hidden = true;
