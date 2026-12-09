@@ -11,8 +11,8 @@
     "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", with: "вами", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
-  // The wedding day starts at 16:00 in Perast (UTC+2 in summer); the celebration lasts 22–24 September.
-  var WEDDING = { start: new Date(Date.UTC(2027, 8, 23, 14, 0, 0)), firstDay: "20270922", dayAfterLast: "20270925" };
+  // Counts down to the wedding day, 23 September, midnight in Perast (UTC+2); the celebration lasts 22–24 September.
+  var WEDDING = { start: new Date(Date.UTC(2027, 8, 22, 22, 0, 0)), firstDay: "20270922", dayAfterLast: "20270925" };
 
   var params = new URLSearchParams(location.search);
   // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
