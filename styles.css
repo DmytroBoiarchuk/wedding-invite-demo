@@ -1,7 +1,8 @@
 /* Watercolor demo invitation: one sheet of paper under the page, an envelope to open, olive meadow at the end. */
 :root {
   color-scheme: light;
-  --bg: #e8e5da;
+  /* Phone browsers (Telegram, Safari) paint their top bar in this colour, so it matches the top of the paper texture. */
+  --bg: #dcddd2;
   --card: #f6f5f1;
   --ink: #1f1d1a;
   --muted: #5e5750;
