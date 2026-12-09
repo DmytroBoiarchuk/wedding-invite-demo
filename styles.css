@@ -68,7 +68,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   justify-content: center;
   padding: clamp(5.5rem, 16vh, 9rem) 1rem 2rem;
 }
-.cover__branch { top: 0; }
+/* The top third of these images continues the branches above the page edge (seen when the page is pulled down). */
+.cover .cover__branch { top: 0; translate: 0 -33.4%; transform-origin: 50% 33.4%; }
 .cover__branch--left { left: 0; width: clamp(125px, 30vw, 330px); }
 .cover__branch--right { right: 0; width: clamp(165px, 40vw, 440px); animation-delay: -4s; }
 
@@ -306,10 +307,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* ---------- 2. greeting, names, date, place ---------- */
 .details { position: relative; scroll-margin-top: 1rem; padding: 5rem 1.5rem; text-align: center; }
-.details__sparrow-1 { right: 3%; top: 1rem; width: clamp(58px, 13vw, 112px); }
-.details__butterfly-1 { left: 4%; top: 3rem; width: clamp(40px, 10vw, 64px); }
-.details__sparrow-2 { left: 2%; bottom: 2rem; width: clamp(56px, 12vw, 104px); }
-.details__butterfly-2 { right: 4%; bottom: 9rem; width: clamp(40px, 10vw, 62px); }
+.details__sparrow-1 { right: 3%; top: 1rem; width: clamp(70px, 15.6vw, 134px); }
+.details__butterfly-1 { left: 4%; top: 3rem; width: clamp(48px, 12vw, 77px); }
+.details__sparrow-2 { left: 2%; bottom: 2rem; width: clamp(67px, 14.4vw, 125px); }
+.details__butterfly-2 { right: 4%; bottom: 9rem; width: clamp(48px, 12vw, 74px); }
 .details__inner { position: relative; max-width: 42rem; margin-inline: auto; }
 .details__greeting {
   max-width: 19rem;
@@ -354,6 +355,98 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   text-underline-offset: 6px;
 }
 .map-link:hover { color: var(--accent); }
+
+/* ---------- countdown and calendar ---------- */
+.eyebrow { font-size: .95rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+.countdown { position: relative; padding: 3rem 1rem 4rem; text-align: center; }
+.countdown__butterfly { right: 6%; top: .5rem; width: clamp(48px, 12vw, 77px); }
+.countdown__inner { max-width: 36rem; margin-inline: auto; }
+.countdown__grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 1.1rem .25rem;
+  border-radius: 1.5rem;
+}
+.countdown__grid div { display: grid; gap: .3rem; justify-items: center; }
+.countdown__grid div + div { border-left: 1px solid rgb(31 29 26 / .16); }
+.countdown__grid span {
+  font-size: clamp(2.1rem, 9.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.countdown__grid small { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.countdown__note { margin-top: 1.25rem; font-size: 1.1rem; font-style: italic; color: var(--muted); }
+.outline-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.outline-btn {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.outline-btn:hover { background: rgb(255 255 255 / .5); }
+
+/* ---------- story ---------- */
+.story { position: relative; padding: 4rem 1.25rem; text-align: center; }
+.story__sparrow { left: 3%; top: 1.5rem; width: clamp(65px, 14.4vw, 120px); scale: -1 1; }
+.story__butterfly { right: 5%; top: 38%; width: clamp(48px, 12vw, 77px); }
+.story__inner { max-width: 60rem; margin-inline: auto; }
+.arch {
+  width: min(15rem, 62vw);
+  margin: 2.25rem auto 0;
+  padding: .55rem;
+  border: 1.5px solid rgb(255 255 255 / .8);
+  border-radius: 999px 999px 1.25rem 1.25rem;
+  background: rgb(255 255 255 / .25);
+}
+.arch__inner {
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-content: center;
+  gap: .6rem;
+  border-radius: 999px 999px 1rem 1rem;
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgb(255 255 255 / .55), transparent 60%),
+    linear-gradient(to bottom, #d3dce4, #c5d0da 55%, #bfc9a9);
+}
+.arch__mono { font: 400 3.4rem/1 var(--script); }
+.arch__caption { font-size: 1rem; font-style: italic; color: var(--muted); }
+.story__list { margin-top: 2.5rem; display: grid; gap: 2.5rem; }
+.story__list li { position: relative; max-width: 22rem; margin-inline: auto; }
+.story__list li + li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.85rem;
+  width: 1rem;
+  height: .95rem;
+  translate: -50% 0;
+  background: var(--brown);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.2C5.6 16.4 1 12.5 1 7.4 1 3.9 3.7 1.2 7 1.2c2.1 0 3.8 1.1 5 2.8 1.2-1.7 2.9-2.8 5-2.8 3.3 0 6 2.7 6 6.2 0 5.1-4.6 9-11 13.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.2C5.6 16.4 1 12.5 1 7.4 1 3.9 3.7 1.2 7 1.2c2.1 0 3.8 1.1 5 2.8 1.2-1.7 2.9-2.8 5-2.8 3.3 0 6 2.7 6 6.2 0 5.1-4.6 9-11 13.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.story__year { font: 400 3rem/1 var(--script); }
+.story__list h3 { margin-top: .5rem; font-size: 1.15rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.story__list h3 + p { margin-top: .5rem; font-size: 1.2rem; line-height: 1.4; }
+
+/* ---------- how to get there ---------- */
+.location { position: relative; padding: 4rem 1.25rem; text-align: center; }
+.location__sparrow { right: 3%; top: -1.25rem; width: clamp(70px, 15.6vw, 134px); }
+.location__inner { max-width: 36rem; margin-inline: auto; }
+.location__map { margin-top: 2rem; overflow: hidden; border-radius: 1.75rem; padding: .5rem; }
+.location__map svg { display: block; width: 100%; height: auto; aspect-ratio: 400 / 260; border-radius: 1.35rem; }
+.location__name { margin-top: 1.75rem; font-size: 1.5rem; font-weight: 700; }
+.location__addr { margin-top: .25rem; font-size: 1.2rem; font-style: italic; color: var(--muted); }
+.location__text { margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; }
+.location__text p + p { margin-top: .75rem; }
+.location .outline-actions { margin-top: 1.5rem; }
 
 /* ---------- 3. programme ---------- */
 .program { position: relative; padding: 4rem 1rem; }
@@ -403,7 +496,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* ---------- 4. dress code ---------- */
 .dress { position: relative; padding: 4rem 1.5rem; text-align: center; }
 .dress__branch { left: 0; top: 0; width: clamp(110px, 24vw, 280px); animation-delay: -2s; }
-.dress__butterfly { right: 5%; top: 30%; width: clamp(40px, 10vw, 64px); }
+.dress__butterfly { right: 5%; top: 30%; width: clamp(48px, 12vw, 77px); }
 .dress__inner { position: relative; max-width: 42rem; margin-inline: auto; padding-top: 2rem; }
 .dress__style { margin-top: 1rem; font-size: 1.45rem; letter-spacing: .3em; text-transform: lowercase; }
 .swatches { margin-top: 2.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
@@ -553,7 +646,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* ---------- 7. contacts, signature, meadow ---------- */
 .contacts { position: relative; padding-top: 6rem; text-align: center; }
-.contacts__sparrow { right: 7%; top: .5rem; width: clamp(54px, 12vw, 100px); }
+.contacts__sparrow { right: 7%; top: .5rem; width: clamp(65px, 14.4vw, 120px); }
 .contacts__inner { position: relative; max-width: 42rem; margin-inline: auto; padding-inline: 1.5rem; }
 .contacts__title { font-size: clamp(2.3rem, 9.5vw, 3.7rem); font-weight: 500; line-height: 1.25; }
 .contacts__who { max-width: 28rem; margin: 1rem auto 0; font-size: 1.35rem; line-height: 1.375; }
@@ -627,6 +720,19 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .contacts__sparrow { right: 10%; top: 6.5rem; }
   .contacts__who { font-size: 1.55rem; }
   .contacts__yours { margin-top: 5rem; font-size: 3.2rem; }
+  .countdown { padding-block: 3.5rem 5rem; }
+  .countdown__butterfly { right: 18%; }
+  .countdown__grid { padding: 1.5rem .5rem; }
+  .story { padding-block: 5rem; }
+  .story__sparrow { left: 10%; }
+  .story__butterfly { right: 12%; }
+  .story__list { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .story__list li + li::before { left: -1rem; top: 1.4rem; }
+  .location { padding-block: 5rem; }
+  .location__sparrow { right: 12%; top: .5rem; }
+  .outline-btn { padding-inline: 1.35rem; font-size: 1.1rem; }
+  .location__name { font-size: 1.7rem; }
+  .location__text { font-size: 1.35rem; }
   .meadow { margin-top: -3.5rem; }
 }
 

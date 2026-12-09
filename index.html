@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Александра &amp; Владимир — приглашение на свадьбу</title>
-  <meta name="description" content="Демо сайта-приглашения на свадьбу: персональная ссылка, программа дня, дресс-код и анкета гостя.">
+  <meta name="description" content="Демо сайта-приглашения на свадьбу: персональная ссылка, таймер, программа дня, дресс-код и анкета гостя.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#E8E5DA">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap&subset=cyrillic" rel="stylesheet">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <!-- Reusable vector pieces: scalloped swatch, heart, and line icons in the hand-drawn style of the artwork -->
@@ -38,8 +38,8 @@
   <main>
     <!-- 1. Sealed envelope addressed to the guest -->
     <section class="cover">
-      <img class="decor sway cover__branch cover__branch--left" src="assets/branch-left.webp" alt="" aria-hidden="true">
-      <img class="decor sway cover__branch cover__branch--right" src="assets/branch-right.webp" alt="" aria-hidden="true">
+      <img class="decor sway cover__branch cover__branch--left" src="assets/branch-left-top.webp" alt="" aria-hidden="true">
+      <img class="decor sway cover__branch cover__branch--right" src="assets/branch-right-top.webp" alt="" aria-hidden="true">
 
       <div class="env-root" id="envRoot" data-state="closed">
         <div class="env-stage">
@@ -103,7 +103,58 @@
       </div>
     </section>
 
-    <!-- 3. Programme of the day -->
+    <!-- 3. Countdown and calendar -->
+    <section class="countdown" aria-labelledby="cd-title">
+      <img class="decor float-alt countdown__butterfly" src="assets/butterfly-3.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="reveal countdown__inner">
+        <p class="eyebrow" id="cd-title">До нашего «да» осталось</p>
+        <div class="frost countdown__grid" id="countdown" role="timer" aria-live="off">
+          <div><span data-cd="d">000</span><small data-cd-label="d">дней</small></div>
+          <div><span data-cd="h">00</span><small data-cd-label="h">часов</small></div>
+          <div><span data-cd="m">00</span><small data-cd-label="m">минут</small></div>
+          <div><span data-cd="s">00</span><small data-cd-label="s">секунд</small></div>
+        </div>
+        <p class="countdown__note">Добавьте дату в календарь, чтобы не забыть</p>
+        <div class="outline-actions">
+          <a class="outline-btn" id="gcal" target="_blank" rel="noopener noreferrer">Google Календарь</a>
+          <button class="outline-btn" type="button" id="ics">Apple / Outlook</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Story -->
+    <section class="story" aria-labelledby="story-title">
+      <img class="decor float story__sparrow" src="assets/sparrow-3.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="decor float-alt story__butterfly" src="assets/butterfly-1.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="story__inner">
+        <h2 class="section-title reveal" id="story-title">Как всё начиналось</h2>
+        <div class="arch reveal" aria-hidden="true">
+          <div class="arch__inner">
+            <span class="arch__mono">А &amp; В</span>
+            <span class="arch__caption">здесь будет ваше фото</span>
+          </div>
+        </div>
+        <ol class="story__list">
+          <li class="reveal">
+            <p class="story__year">2019</p>
+            <h3>Познакомились</h3>
+            <p>На дне рождения общего друга. Володя перепутал Сашу с её сестрой — и весь вечер извинялся.</p>
+          </li>
+          <li class="reveal">
+            <p class="story__year">2023</p>
+            <h3>Первый дом</h3>
+            <p>Съехались, завели кота Оливера и выяснили, кто на самом деле моет посуду.</p>
+          </li>
+          <li class="reveal">
+            <p class="story__year">2026</p>
+            <h3>«Да!»</h3>
+            <p>Предложение на рассвете в горах. Кольцо чуть не улетело с ветром, но всё обошлось.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Programme of the day -->
     <section class="program" id="program" aria-labelledby="program-title">
       <div class="reveal program__head">
         <h2 class="section-title" id="program-title">Программа дня</h2>
@@ -143,7 +194,44 @@
       </ol>
     </section>
 
-    <!-- 4. Dress code and palette -->
+    <!-- 6. How to get there -->
+    <section class="location" id="location" aria-labelledby="loc-title">
+      <img class="decor float location__sparrow" src="assets/sparrow-1.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="reveal location__inner">
+        <h2 class="section-title" id="loc-title">Как добраться</h2>
+        <div class="frost location__map" aria-hidden="true">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="260" fill="#EEEAE0"/>
+            <path d="M-10 190 C 80 160, 120 220, 210 185 S 340 130, 410 160" fill="none" stroke="#A3AD84" stroke-width="26" stroke-linecap="round" opacity=".38"/>
+            <path d="M40 -10 C 70 70, 150 100, 170 150 S 160 240, 200 280" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+            <path d="M-10 80 C 90 90, 170 115, 260 98 S 360 55, 410 62" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <path d="M260 98 C 290 120, 300 150, 330 170" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <g fill="#7E8C63" opacity=".55">
+              <circle cx="300" cy="185" r="12"/><circle cx="321" cy="198" r="9"/><circle cx="286" cy="205" r="8"/>
+              <circle cx="80" cy="52" r="10"/><circle cx="98" cy="41" r="7"/>
+              <circle cx="335" cy="36" r="9"/><circle cx="58" cy="222" r="11"/><circle cx="76" cy="232" r="7"/>
+            </g>
+            <g transform="translate(200 128)">
+              <circle r="30" fill="#C5D0DA" opacity=".6"/>
+              <path d="M0 18 C -14 0, -16 -8, -16 -14 a16 16 0 0 1 32 0 c 0 6, -2 14, -16 32Z" fill="#5D4D49"/>
+              <path d="M0 -6.5 C -3 -10, -8 -9, -8 -14.5 a4 4 0 0 1 8 -1 a4 4 0 0 1 8 1 c 0 5.5, -5 4.5, -8 8.5z" fill="#F6F5F1"/>
+            </g>
+          </svg>
+        </div>
+        <p class="location__name">Ларана Гарден</p>
+        <p class="location__addr">Садовая улица, 12 · 40 минут от центра города</p>
+        <div class="location__text">
+          <p>Церемония пройдёт на открытом воздухе, ужин — в стеклянном павильоне. Если будет прохладно, у нас есть пледы.</p>
+          <p><b>Трансфер</b> отправится от центральной площади в 14:15 и развезёт гостей обратно после праздника. Отметьте в анкете, если он вам нужен.</p>
+        </div>
+        <div class="outline-actions">
+          <button class="outline-btn" type="button" data-demo-link>Открыть карту</button>
+          <button class="outline-btn" type="button" data-demo-link>Маршрут для такси</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dress code and palette -->
     <section class="dress" id="dress" aria-labelledby="dress-title">
       <img class="decor sway dress__branch" src="assets/branch-left.webp" alt="" aria-hidden="true" loading="lazy">
       <img class="decor float dress__butterfly" src="assets/butterfly-3.webp" alt="" aria-hidden="true" loading="lazy">
@@ -160,7 +248,7 @@
       </div>
     </section>
 
-    <!-- 5. Gift wishes -->
+    <!-- 8. Gift wishes -->
     <section class="gifts" id="gifts" aria-labelledby="gifts-title">
       <div class="reveal gifts__inner">
         <h2 class="section-title" id="gifts-title">Пожелания по подаркам</h2>
@@ -171,7 +259,7 @@
       </div>
     </section>
 
-    <!-- 6. Guest form -->
+    <!-- 9. Guest form -->
     <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
       <h2 class="reveal rsvp__title" id="rsvp-title">Пожалуйста, ответьте до 1 августа</h2>
       <div class="frost rsvp__card">
@@ -257,7 +345,7 @@
       </div>
     </section>
 
-    <!-- 7. Questions, signature and the meadow with the couple -->
+    <!-- 10. Questions, signature and the meadow with the couple -->
     <footer class="contacts" id="contacts">
       <img class="decor float contacts__sparrow" src="assets/sparrow-3.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="reveal contacts__inner">
@@ -292,6 +380,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

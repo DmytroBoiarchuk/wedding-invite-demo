@@ -11,6 +11,7 @@
     "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", with: "вами", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
+  var WEDDING = { start: new Date(2027, 7, 20, 15, 0, 0), end: new Date(2027, 7, 20, 23, 59, 0) };
 
   var params = new URLSearchParams(location.search);
   // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
@@ -75,6 +76,70 @@
     if (envelopeState() !== "closed") return;
     try { sessionStorage.setItem(envelopeKey, "1"); } catch (e) { /* ignore */ }
     setEnvelope("opening");
+  });
+
+  // ---------- Countdown ----------
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  // Russian plural: 1 день, 2 дня, 5 дней
+  function pluralForm(n, forms) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return forms[0];
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return forms[1];
+    return forms[2];
+  }
+  var CD_FORMS = { d: ["день", "дня", "дней"], h: ["час", "часа", "часов"], m: ["минута", "минуты", "минут"], s: ["секунда", "секунды", "секунд"] };
+  var cd = {};
+  ["d", "h", "m", "s"].forEach(function (k) {
+    cd[k] = { value: $('[data-cd="' + k + '"]'), label: $('[data-cd-label="' + k + '"]') };
+  });
+  function setUnit(k, n, padded) {
+    cd[k].value.textContent = padded ? pad(n) : String(n);
+    cd[k].label.textContent = pluralForm(n, CD_FORMS[k]);
+  }
+  function tick() {
+    var s = Math.floor(Math.max(0, WEDDING.start.getTime() - Date.now()) / 1000);
+    setUnit("d", Math.floor(s / 86400), false);
+    setUnit("h", Math.floor((s % 86400) / 3600), true);
+    setUnit("m", Math.floor((s % 3600) / 60), true);
+    setUnit("s", s % 60, true);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- Calendar ----------
+  function stamp(d) {
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+  }
+  var calTitle = "Свадьба Александры и Владимира";
+  var calPlace = "Ларана Гарден, Садовая улица, 12";
+  var calText = "Сбор гостей в 15:00. Дресс-код: коктейльный.";
+  $("#gcal").href =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent(calTitle) +
+    "&dates=" + stamp(WEDDING.start) + "/" + stamp(WEDDING.end) +
+    "&details=" + encodeURIComponent(calText) +
+    "&location=" + encodeURIComponent(calPlace);
+  $("#ics").addEventListener("click", function () {
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-demo//RU", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:alexandra-vladimir-20270820@wedding-demo",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), // UTC, ends with Z
+      "DTSTART:" + stamp(WEDDING.start),
+      "DTEND:" + stamp(WEDDING.end),
+      "SUMMARY:" + calTitle,
+      "LOCATION:" + calPlace.replace(/,/g, "\\,"),
+      "DESCRIPTION:" + calText,
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "svadba-aleksandra-vladimir.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 
   // ---------- RSVP ----------
