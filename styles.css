@@ -25,7 +25,13 @@ body {
   font: 500 1.2rem/1.5 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
-main { position: relative; isolation: isolate; overflow-x: clip; }
+main {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  /* Keeps text clear of the notch in landscape (the page is drawn edge to edge, see viewport-fit). */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
 p, h1, h2, h3, ol, ul, dl, dd, fieldset { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
@@ -35,9 +41,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- paper: fixed, so the page scrolls over one sheet ---------- */
+/* It reaches past the screen edges: phone browsers (Safari, Telegram) let the page scroll under their
+   toolbars but place fixed elements below them, which left a flat strip of background colour there. */
 .paper {
   position: fixed;
-  inset: 0;
+  inset: -160px 0;
   z-index: -1;
   background: var(--bg) url("assets/paper.webp") center / cover;
 }
@@ -68,8 +76,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   justify-content: center;
   padding: clamp(5.5rem, 16vh, 9rem) 1rem 2rem;
 }
-/* The top third of these images continues the branches above the page edge (seen when the page is pulled down). */
-.cover .cover__branch { top: 0; translate: 0 -33.4%; transform-origin: 50% 33.4%; }
+/* Branches hanging from an edge: the top third of the image continues the leaves upward and fades out,
+   so neither the page top (when pulled down) nor a section boundary shows a hard cut. */
+.cover__branch { top: 0; }
+.sway.branch-top { translate: 0 -33.4%; transform-origin: 50% 33.4%; }
 .cover__branch--left { left: 0; width: clamp(125px, 30vw, 330px); }
 .cover__branch--right { right: 0; width: clamp(165px, 40vw, 440px); animation-delay: -4s; }
 
@@ -737,7 +747,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* ---------- demo-only pieces ---------- */
-.demo { position: fixed; left: 16px; bottom: 16px; z-index: 40; max-width: calc(100% - 32px); font-size: 1rem; }
+.demo { position: fixed; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; max-width: calc(100% - 32px); font-size: 1rem; }
 .demo__toggle {
   padding: 8px 16px;
   border: 2px solid #fff;
@@ -783,7 +793,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   z-index: 60;
   max-width: calc(100% - 32px);
   padding: 10px 20px;

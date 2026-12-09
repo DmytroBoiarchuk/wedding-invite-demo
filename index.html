@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap&subset=cyrillic" rel="stylesheet">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <!-- Reusable vector pieces: scalloped swatch, heart, and line icons in the hand-drawn style of the artwork -->
@@ -38,8 +38,8 @@
   <main>
     <!-- 1. Sealed envelope addressed to the guest -->
     <section class="cover">
-      <img class="decor sway cover__branch cover__branch--left" src="assets/branch-left-top.webp" alt="" aria-hidden="true">
-      <img class="decor sway cover__branch cover__branch--right" src="assets/branch-right-top.webp" alt="" aria-hidden="true">
+      <img class="decor sway branch-top cover__branch cover__branch--left" src="assets/branch-left-top.webp" alt="" aria-hidden="true">
+      <img class="decor sway branch-top cover__branch cover__branch--right" src="assets/branch-right-top.webp" alt="" aria-hidden="true">
 
       <div class="env-root" id="envRoot" data-state="closed">
         <div class="env-stage">
@@ -233,7 +233,7 @@
 
     <!-- 7. Dress code and palette -->
     <section class="dress" id="dress" aria-labelledby="dress-title">
-      <img class="decor sway dress__branch" src="assets/branch-left.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="decor sway branch-top dress__branch" src="assets/branch-left-top.webp" alt="" aria-hidden="true" loading="lazy">
       <img class="decor float dress__butterfly" src="assets/butterfly-3.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="reveal dress__inner">
         <h2 class="section-title" id="dress-title">Дресс-код и цвета</h2>
@@ -380,6 +380,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
