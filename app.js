@@ -11,8 +11,8 @@
     "family-ivanov": { label: "Семья Ивановых (4 места)", greeting: "Дорогие Ивановы", to: "семьи Ивановых", you: "вас", with: "вами", seats: 4, people: ["Иван", "Марина", "Саша", "Катя"] }
   };
   var DEFAULT_GUEST = "olya-seryozha";
-  // The wedding day starts at 16:00 in Perast (UTC+2 in summer); the celebration lasts 22–24 August.
-  var WEDDING = { start: new Date(Date.UTC(2027, 7, 23, 14, 0, 0)), firstDay: "20270822", dayAfterLast: "20270825" };
+  // The wedding day starts at 16:00 in Perast (UTC+2 in summer); the celebration lasts 22–24 September.
+  var WEDDING = { start: new Date(Date.UTC(2027, 8, 23, 14, 0, 0)), firstDay: "20270922", dayAfterLast: "20270925" };
 
   var params = new URLSearchParams(location.search);
   // Messengers sometimes glue a ")" or "." to a copied link, so keep only the letters and dashes of the key
@@ -128,7 +128,7 @@
     var ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding-demo//RU", "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:olesya-andris-20270822@wedding-demo",
+      "UID:olesya-andris-20270922@wedding-demo",
       "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), // UTC, ends with Z
       "DTSTART;VALUE=DATE:" + WEDDING.firstDay,
       "DTEND;VALUE=DATE:" + WEDDING.dayAfterLast,
