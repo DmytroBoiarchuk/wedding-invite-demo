@@ -125,6 +125,129 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 
+  // ---------- Plane flying around the travel text ----------
+  // The route is laid around the text for the current screen; scrolling down flies the plane forward
+  // and draws the dashed trail behind it, scrolling up flies it back.
+  (function () {
+    var stage = $("#flightStage");
+    var svg = $("#flight");
+    var trail = $("#flightTrail");
+    if (!stage || !svg || !trail || typeof trail.getTotalLength !== "function") return;
+    var reveal = $("#flightReveal");
+    var plane = $("#flightPlane");
+    var icon = $("#flightIcon");
+    var blocks = [$(".travel__text", stage), $(".travel__transfer", stage)];
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var total = 0, size = 30, cur = 0, target = 0, dir = 1, raf = 0;
+
+    // Catmull-Rom through the points, written as cubic curves, so the route bends smoothly
+    function smooth(pts) {
+      var f = function (n) { return n.toFixed(1); };
+      var d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += " C" + [
+          p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+          p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6,
+          p2[0], p2[1]
+        ].map(f).join(" ");
+      }
+      return d;
+    }
+
+    function layout() {
+      var W = stage.clientWidth, H = stage.clientHeight;
+      var cs = getComputedStyle(stage);
+      var padX = parseFloat(cs.paddingLeft), padT = parseFloat(cs.paddingTop), padB = parseFloat(cs.paddingBottom);
+      // offset* ignore the appear-on-scroll shift, so the route does not jump when the text fades in
+      var l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+      blocks.forEach(function (el) {
+        l = Math.min(l, el.offsetLeft);
+        t = Math.min(t, el.offsetTop);
+        r = Math.max(r, el.offsetLeft + el.offsetWidth);
+        b = Math.max(b, el.offsetTop + el.offsetHeight);
+      });
+      var w = r - l, h = b - t;
+      var side = padX * 0.55, top = padT * 0.5;
+      var lr = Math.min(padB * 0.34, w * 0.09, 58); // the little loop under the text
+      var cx = l + w * 0.6, cy = b + padB * 0.48;
+      // starts on the left, crosses above the text, goes down the right side and loops underneath
+      var d = smooth([
+        [l - side, t + h * 0.4],
+        [l + w * 0.04, t - top * 0.8],
+        [l + w * 0.5, t - top * 1.15],
+        [r - w * 0.06, t - top],
+        [r + side, t + h * 0.3],
+        [r + side, b - h * 0.12],
+        [r - w * 0.04, b + padB * 0.42],
+        [cx + lr * 0.4, cy + lr * 1.05],
+        [cx - lr, cy + lr * 0.1],
+        [cx, cy - lr],
+        [cx + lr, cy],
+        [cx - lr * 0.3, cy + lr],
+        [l + w * 0.3, b + padB * 0.62],
+        [l + w * 0.06, b + padB * 0.3]
+      ]);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      trail.setAttribute("d", d);
+      reveal.setAttribute("d", d);
+      total = trail.getTotalLength();
+      size = Math.max(28, Math.min(46, W * 0.045));
+      icon.setAttribute("width", size);
+      icon.setAttribute("height", size);
+      icon.setAttribute("x", -size / 2);
+      icon.setAttribute("y", -size / 2);
+      draw(cur);
+    }
+
+    function draw(p) {
+      if (!total) return;
+      var len = p * total;
+      var at = trail.getPointAtLength(len);
+      var a = trail.getPointAtLength(Math.max(0, len - 2));
+      var z = trail.getPointAtLength(Math.min(total, len + 2));
+      var angle = Math.atan2(z.y - a.y, z.x - a.x) * 180 / Math.PI;
+      plane.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ")");
+      // the trail ends just behind the tail
+      reveal.style.strokeDasharray = Math.max(0, len - size * 0.5) + " " + (total + 20);
+    }
+
+    // 0 when the block comes up from the bottom of the screen, 1 when its end is well in view
+    function progress() {
+      if (still.matches) return 1;
+      var q = stage.getBoundingClientRect(), vh = window.innerHeight;
+      return Math.min(1, Math.max(0, (vh * 0.85 - q.top) / (q.height + vh * 0.1)));
+    }
+
+    function step() {
+      raf = 0;
+      var diff = target - cur;
+      if (Math.abs(diff) < 0.0005) {
+        cur = target;
+      } else {
+        cur += diff * 0.12;
+        raf = requestAnimationFrame(step);
+      }
+      draw(cur);
+    }
+
+    function onScroll() {
+      var next = progress();
+      if (next > target + 0.0005) dir = 1;
+      else if (next < target - 0.0005) dir = -1;
+      target = next;
+      svg.classList.toggle("is-back", dir < 0);
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+
+    cur = target = progress();
+    layout();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(stage);
+    else window.addEventListener("resize", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  })();
+
   // ---------- RSVP ----------
   var form = $("#rsvpForm");
   var thanks = $("#thanks");
