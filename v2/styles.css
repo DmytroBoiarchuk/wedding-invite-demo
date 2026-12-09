@@ -151,17 +151,26 @@ a { color: inherit; }
 
 /* ---------- 6–7. travel and stay share one textured paper ---------- */
 .textured { background: #f6e2df url("assets/tex-floral.webp") center / 640px; background-blend-mode: multiply; }
-.travel { padding: 4rem .25rem 1rem; }
-/* the padding of the stage is the sky the plane flies in, around the text */
-.travel__stage { position: relative; max-width: 66rem; margin: 1.5rem auto 0; padding: 3rem 2.15rem 7.5rem; }
-.travel__text, .travel__transfer { position: relative; font: 400 clamp(1.3rem, 4.9vw, 1.75rem)/1.55 var(--body); }
+.travel { padding: 4rem 1.25rem 3.5rem; }
+.travel__stage { position: relative; max-width: 74.5rem; margin: 2rem auto 0; container-type: inline-size; }
+.travel__text, .travel__transfer { font: 400 clamp(1.3rem, 4.9vw, 1.75rem)/1.55 var(--body); }
 .travel__text p + p { margin-top: .35rem; }
-.travel__transfer { margin-top: 2.25rem; text-align: right; }
-.flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.flight__trail { fill: none; stroke: #1d1d1d; stroke-width: 2.4; stroke-dasharray: 10 7; }
-.flight__reveal { fill: none; stroke: #fff; stroke-width: 16; }
+.travel__hook { display: none; }
+/* the route is drawn in the mockup's own pixels, so strokes and dashes scale with it */
+.flight { display: block; width: min(100%, 36rem); height: auto; margin: 1rem 0 0 auto; overflow: visible; pointer-events: none; }
+.flight__trail { fill: none; stroke: #141414; stroke-width: 3.6; stroke-dasharray: 13 7; }
+.flight__reveal { fill: none; stroke: #fff; stroke-width: 24; }
 .flight__turn { transition: transform .55s var(--ease); }
 .flight.is-back .flight__turn { transform: rotate(180deg); }
+.travel__transfer { margin-top: 1rem; text-align: right; }
+/* wide: the mockup's composition, measured in its pixels: 148…1340 across is 100cqw, so 1px = 100/1192 cqw */
+@container (min-width: 880px) {
+  .travel__text, .travel__transfer { font-size: 2.52cqw; line-height: 1.6; }
+  .travel__text { width: 94.5cqw; min-height: 36.5cqw; }
+  .travel__hook { display: block; float: right; width: 32.3cqw; height: 8.1cqw; }
+  .flight { position: absolute; left: 49.7cqw; top: -5.5cqw; width: 51.2cqw; margin: 0; }
+  .travel__transfer { margin: 0 4.4cqw 0 0; }
+}
 
 .stay { padding: 3.5rem 1.25rem 4.5rem; }
 .stay__grid { max-width: 62rem; margin: 2.25rem auto 0; display: grid; gap: 2.5rem; align-items: center; }
@@ -320,9 +329,6 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 /* ---------- wider screens ---------- */
 @media (min-width: 700px) {
   .lace { border-image-source: url("assets/lace-wide.webp"); border-image-slice: 15% 10%; padding: 1.5rem 1rem 2rem; }
-  .travel { padding-inline: 1.25rem; }
-  .travel__stage { padding: 3.5rem 4.5rem 8.5rem; }
-  .travel__text { max-width: 80%; }
   .stay__grid { grid-template-columns: 1fr 1.15fr; }
   .stay__photo { width: min(100%, 26rem); }
   .fabrics { grid-template-columns: repeat(4, 1fr); gap: 6%; padding: 1.5rem 7%; }
