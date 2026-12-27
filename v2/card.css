@@ -270,3 +270,12 @@ footer button{min-height:44px}
  html{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+#forGuest{position:absolute;display:block;z-index:1;top:37%;left:50%;transform:translate(-50%,-50%);width:min(64%,78vw);font:italic clamp(26px,6.1vmin,64px)/1.12 var(--serif);color:#623b36;text-align:center;overflow-wrap:anywhere;text-wrap:balance;letter-spacing:-.025em;text-shadow:0 1px 1px #fff7ec8f}
+#forGuest.long{font-size:clamp(17px,4.4vmin,44px)}
+#forGuest.group{font-size:clamp(12px,3vmin,27px)}
+@media(min-aspect-ratio: 11/10){#forGuest{top:40%}}
+.writing h2.personal{font-size:2.34cqw;height:2.7em;margin-bottom:.52em}
+.writing h2.personal.long{font-size:1.84cqw;height:3.4em;margin-bottom:.75em}
+.writing h2.personal.group{font-size:1.28cqw;height:5.1em}
+.bigletter .writing h2.personal{height:auto;font-size:6cqw}

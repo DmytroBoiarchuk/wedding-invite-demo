@@ -113,13 +113,21 @@
 
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const guest = (params.get('guest') || params.get('names') || params.get('name') || '').trim().slice(0,120);
+// A personal invitation carries the guest's display name through both answers.
+const guest = ['guest','names','name'].map(k=>params.get(k)?.replace(/\s+/gu,' ').trim()).find(Boolean)?.slice(0,120).replace(/[!！]+$/u,'') || '';
 const form = el('answer'), f = form.elements;
 if (guest) {
-  const greeting = {f:'Дорогая',m:'Дорогой'}[params.get('to')] || 'Дорогие';
-  el('dear').textContent = greeting + ' ' + guest + '!';
-  f.names.value = guest;
-  el("dear").classList.add("personal");
+  const kind=params.get('to');
+  const plural=kind==='plural'||kind==='p'||/(?:\sи\s|[,&+])/iu.test(guest);
+  const greeting=kind==='f'?'Дорогая ':kind==='m'?'Дорогой ':plural?'Дорогие ':'';
+  const dear=el('dear'),frontName=el('forGuest');
+  dear.textContent=greeting+guest+'!';
+  const size=dear.textContent.length>52?'group':dear.textContent.length>25?'long':'short';
+  dear.classList.add('personal',size);
+  frontName.textContent=guest;
+  frontName.classList.add('address',size);
+  frontName.hidden=false;
+  el('open').setAttribute('aria-label',guest+'. Открыть приглашение');
 }
 function toggle(id,show,field) {
   el(id).hidden=!show;
@@ -151,7 +159,7 @@ update();
 function makeMessage(){
   const data=new FormData(form);
   const yes=data.get('attending')==='yes';
-  const lines=['Олеся и Андрис · 23 сентября 2027',data.get('names').trim(),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
+  const lines=['Олеся и Андрис · 23 сентября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
   const append=(key,label)=>{
     let value=data.getAll(key).join(', ').trim();
     if(value) lines.push(label+' — '+value);
@@ -176,5 +184,5 @@ form.addEventListener('submit',event=>{
 el('edit').addEventListener('click',()=>{
   openForm();
   form.scrollIntoView({block:'start'});
-  f.names.focus({preventScroll:true});
+  form.querySelector('input[name=attending]:checked')?.focus({preventScroll:true});
 });
