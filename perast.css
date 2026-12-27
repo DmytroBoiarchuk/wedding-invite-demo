@@ -8,8 +8,7 @@ button{border:0;padding:0;background:none;cursor:pointer}
 img{display:block;width:100%;height:auto}
 h1,h2,h3,figure,p,ol,fieldset,legend{margin:0;padding:0}
 h2{margin:0 0 .48em}
-em,.signature,.sign,figcaption{font:400 1.08em/1 var(--hand);letter-spacing:0}
-h2 em{display:inline-block}
+.signature,.sign,figcaption{font:400 1.08em/1 var(--hand);letter-spacing:0}
 p{margin:1.1em 0;text-wrap:pretty}
 .inner{width:min(1140px,87%);margin:auto;padding-block:var(--gap)}
 .kicker,.scroll{font:400 var(--copy)/1.45 var(--serif);text-transform:uppercase;letter-spacing:.07em}
@@ -201,8 +200,6 @@ main>section,footer.paper{
 figcaption .glyph{width:75%;max-width:9em}
 .greeting h2 .glyph{margin-left:0}
 h2{line-height:1.12}
-h2 em{font-size:1.22em;color:#724e42;max-width:100%}
-.tips h2 em{padding-left:.09em}
 .glyph .sr{left:0}
 .scene:after{content:'';position:absolute;inset:88% 0 0;background:linear-gradient(transparent,#060d1475);z-index:1;pointer-events:none}
 #letter:before{background-color:var(--cream)!important}
@@ -258,7 +255,6 @@ summary:after{color:#715646}
 .rsvp>p{font-size:var(--copy)}
 .rsvp .attend legend{font:400 var(--copy)/var(--leading) var(--serif)}
 .rsvp .post{margin-bottom:2.3rem}
-.rsvp h2 em{display:inline-block}
 .post span{color:var(--ink)}
 .signature .glyph{max-width:min(100%,560px)}
 footer.paper{padding-top:calc(.75 * var(--gap))}

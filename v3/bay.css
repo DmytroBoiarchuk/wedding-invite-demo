@@ -14,7 +14,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible+s
 h1,h2,h3,p,fieldset,legend,figure,ol{margin:0;padding:0}
 p{text-wrap:pretty}
 h2{color:var(--pine);margin-bottom:.85em}
-em{font:400 1.3em/1 var(--hand);display:inline-block;color:#774836}
 .sr,.attend input{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
 .kicker,.overline,.touch{text-transform:uppercase;letter-spacing:.13em;line-height:1.42}
 .kicker{color:var(--brass);margin:0 auto 1.25em}
