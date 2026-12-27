@@ -11,9 +11,10 @@
 <meta name="description" content="Мы женимся! Приглашаем вас провести с нами 22–24 сентября на берегу Бока-Которского залива.">
 <link rel="icon" href="wax.webp">
 <link rel="preload" href="waves.webp" as="image" fetchpriority="high">
-<link rel="preload" href="ride0.webp" as="image" fetchpriority="high">
-<link href="perast.css?v=motion5" rel="stylesheet">
-<script defer src="perast.js?v=motion5"></script>
+<link rel="preload" href="spray0.webp" as="image" fetchpriority="high">
+<link rel="preload" href="deck.webp" as="image">
+<link href="perast.css?v=detail9" rel="stylesheet">
+<script defer src="perast.js?v=detail9"></script>
 </head>
 <body>
 <main>
@@ -28,7 +29,7 @@
     </div>
     <canvas id="film" width="416" height="1196" role="img" aria-label="Олеся и Андрис, 23 сентября 2027. Катер движется при прокрутке."></canvas>
     <button type="button" id="watch">Смотреть ролик</button>
-    <a class="scroll" href="#letter">Листайте вниз<i></i></a>
+    <a class="scroll" href="#letter"><span id="forGuest" dir="auto">Листайте вниз</span><i></i></a>
   </div>
 </header>
 <section id="letter" class="paper">
@@ -111,7 +112,6 @@
         <label><input type="radio" name="attending" value="no" required><span class="btn">Нет, не приду</span></label></div>
       </fieldset>
       <div id="fields" hidden>
-        <label>Ваше имя и фамилия <input type="text" name="names" required maxlength="120" autocomplete="name" placeholder="Можно указать несколько имён" pattern=".*\S.*"></label>
         <fieldset id="attending" disabled hidden>
           <legend class="sr">Детали поездки</legend>
           <fieldset id="visit"><legend>В какие дни вы будете с нами?</legend>

@@ -1,12 +1,21 @@
 "use strict";
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const guest = (params.get('guest') || params.get('names') || params.get('name') || '').trim().slice(0,120);
+// A personal invitation carries the guest's display name through both answers.
+const guest = ['guest','names','name'].map(k=>params.get(k)?.replace(/\s+/gu,' ').trim()).find(Boolean)?.slice(0,120).replace(/[!！]+$/u,'') || '';
 const form = el('answer'), f = form.elements;
 if (guest) {
-  const greeting = {f:'Дорогая',m:'Дорогой'}[params.get('to')] || 'Дорогие';
-  el('dear').textContent = greeting + ' ' + guest + '!';
-  f.names.value = guest;
+  const kind=params.get('to');
+  const plural=kind==='plural'||kind==='p'||/(?:\sи\s|[,&+])/iu.test(guest);
+  const greeting=kind==='f'?'Дорогая ':kind==='m'?'Дорогой ':plural?'Дорогие ':'';
+  const dear=el('dear'),frontName=el('forGuest');
+  dear.textContent=greeting+guest+'!';
+  const size=dear.textContent.length>52?'group':dear.textContent.length>25?'long':'short';
+  dear.classList.add('personal',size);
+  frontName.textContent=guest;
+  frontName.classList.add('address',size);
+  frontName.hidden=false;
+  frontName.parentElement.setAttribute('aria-label',guest+'. Читать приглашение');
 }
 function setupFilm(){
   const intro=el('home'), scene=intro.querySelector('.scene'), hint=intro.querySelector('.scroll');
@@ -31,7 +40,7 @@ function setupFilm(){
     shader(gl.VERTEX_SHADER,`
       attribute vec2 pos;
       uniform float p,aspect;
-      varying vec2 uv;
+      varying highp vec2 uv;
       varying vec3 shade;
       void main(){
         gl_Position=vec4(pos.x*2.-1.,1.-pos.y*2.,0.,1.);
@@ -47,7 +56,7 @@ function setupFilm(){
         shade.z=.42+.58*smoothstep(.018,.22,abs(x));
       }`);
     shader(gl.FRAGMENT_SHADER,`
-      precision mediump float;
+      precision highp float;
       uniform sampler2D photo;
       varying vec2 uv;
       varying vec3 shade;
@@ -105,10 +114,35 @@ function setupFilm(){
     // Pin the moving boat under the canopy. Only the trailing spray
     // changes length between neighbouring source frames.
     const offset=b-anchor, srcH=h-14, cut=Math.round(anchor-49);
-    const split=Math.round((cut+offset)*2);
+    const split=Math.round((cut+offset)*2*pixelScale)/pixelScale;
     ctx.globalAlpha=weight;
     ctx.drawImage(img,x,y+12,208,cut,0,0,416,split);
     ctx.drawImage(img,x,y+12+cut,208,srcH-cut,0,split,416,Math.max(2,(srcH+offset)*2-split));
+  }
+  // Registered, multi-frame deck detail. A small independent surface preserves
+  // subpixel motion of the hull without increasing the resolution of every wake.
+  const positions=[99.0374,105.9616,114.4449,126.1115,138.8496,151.4388,167.1209,181.6624,195.9775,209.8240,225.4432,241.7211,257.6660,275.9355,293.1939,319.9615,340.8474,363.9994,390.9174,417.0044,445.4263,474.0493,503.8632,537.4140];
+  const hull=new Image();
+  const cell=document.createElement('canvas');
+  cell.width=224;cell.height=608;
+  const blend=cell.getContext('2d',{alpha:true});
+  let highDetail=false,pixelScale=1;
+  function drawDeck(anchor){
+    if(!highDetail)return;
+    let i=0;
+    while(i<positions.length-2&&positions[i+1]<anchor)i++;
+    const t=clamp((anchor-positions[i])/(positions[i+1]-positions[i]));
+    const d=anchor-99;
+    const sx=1+.00078*d+.00000047*d*d,sy=1+.00161*d+.0000008*d*d;
+    blend.globalCompositeOperation='source-over';
+    blend.clearRect(0,0,224,608);
+    for(let j=i;j<=i+1;j++){
+      blend.globalAlpha=j===i?1-t:t;
+      if(blend.globalAlpha>0)blend.drawImage(hull,j%6*224,Math.floor(j/6)*608,224,608,0,0,224,608);
+      blend.globalCompositeOperation='lighter';
+    }
+    ctx.globalCompositeOperation='source-over';
+    ctx.drawImage(cell,2*(103.68+.00095*d-28*sx),2*(anchor+.5-82*sy),112*sx,304*sy);
   }
   let previous=-1;
   const prow=el('prow');
@@ -133,6 +167,7 @@ function setupFilm(){
       ctx.globalCompositeOperation='lighter';
       layer(b,anchor,mix);
       ctx.globalAlpha=1;
+      drawDeck(anchor);
       // The lettering is a stationary layer, never interpolated with the hull.
       ctx.globalCompositeOperation='destination-over';
       const y=Math.max(170,Math.floor(bow-30));
@@ -165,7 +200,14 @@ function setupFilm(){
   function size(){
     const h=scene.clientHeight,w=scene.clientWidth;
     range=Math.max(1,intro.offsetHeight-h);
-    const scale=Math.min(devicePixelRatio||1,1.65,Math.sqrt(1728000/(w*h)));
+    // Use finer pixels only in the narrow centre strip. Keep the water canvas bounded.
+    const ratio=devicePixelRatio||1;
+    const next=Math.min(2,Math.max(1,Math.ceil(h*ratio/598)*.5));
+    if(next!==pixelScale){
+      pixelScale=next;film.width=416*next;film.height=1196*next;
+      ctx.setTransform(next,0,0,next,0,0);
+    }
+    const scale=Math.min(ratio,2,Math.sqrt(1780000/(w*h)));
     const W=Math.round(w*scale),H=Math.round(h*scale);
     if(sea.width!==W||sea.height!==H){sea.width=W;sea.height=H}
     if(!measured&&!motion.matches)progress=clamp(window.scrollY/range);
@@ -187,11 +229,15 @@ function setupFilm(){
   size();
   function decoded(img){return img.decode?img.decode():new Promise((resolve,reject)=>{if(img.naturalWidth)resolve();else{img.onload=resolve;img.onerror=reject}})}
   decoded(still).then(prepareWater,()=>{});
+  if(blend){
+    hull.decoding='async';hull.src='deck.webp';
+    decoded(hull).then(()=>{highDetail=true;dirty=true;request()},()=>{});
+  }
   async function load(){
     await decoded(title);
     decoded(prow).then(()=>{dirty=true;request()},()=>{});
     for(let i=0;i<order.length;i++){
-      const img=new Image();img.decoding='async';img.fetchPriority=i?'low':'high';img.src='ride'+order[i]+'.webp';
+      const img=new Image();img.decoding='async';img.fetchPriority=i?'low':'high';img.src='spray'+order[i]+'.webp';
       try{await decoded(img)}catch{continue}
       for(const rect of atlases[i]){
         if(!frames.some(f=>f[3]===rect[3]))frames.push([...rect,img]);
@@ -261,7 +307,7 @@ update();
 function makeMessage(){
   const data=new FormData(form);
   const yes=data.get('attending')==='yes';
-  const lines=['Олеся и Андрис · 23 сентября 2027',data.get('names').trim(),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
+  const lines=['Олеся и Андрис · 23 сентября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
   const append=(key,label)=>{
     let value=data.getAll(key).join(', ').trim();
     if(value) lines.push(label+' — '+value);
@@ -286,5 +332,5 @@ form.addEventListener('submit',event=>{
 el('edit').addEventListener('click',()=>{
   openForm();
   form.scrollIntoView({block:'start'});
-  f.names.focus({preventScroll:true});
+  form.querySelector('input[name=attending]:checked')?.focus({preventScroll:true});
 });

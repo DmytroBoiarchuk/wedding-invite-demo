@@ -286,3 +286,11 @@ input,textarea{background-color:#fffdf9;color:#312b29}
  .rsvp .post{margin-bottom:1rem}
  .gift .two{gap:1rem}
 }
+
+.scroll:has(.address){width:100%;max-width:94%;padding:0;gap:min(1.05svh,10px);bottom:1.3svh}
+.scroll .address{max-width:100%;font:italic clamp(15px,2.8svh,32px)/1.12 var(--serif);text-transform:none;letter-spacing:.012em;text-align:center;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 6px #030c15}
+.scroll .long{font-size:min(4.5vw,2.3svh)}
+.scroll .group{font-size:min(3.4vw,1.8svh)}
+.greeting #dear.personal{font-size:clamp(2.2rem,4.2vw,4.8rem);text-wrap:balance}
+.greeting #dear.personal.long,.greeting #dear.personal.group{font-size:clamp(1.8rem,3.3vw,3.5rem)}
+@media(max-height:560px){.scroll:has(.address) i{height:1.6svh}}
