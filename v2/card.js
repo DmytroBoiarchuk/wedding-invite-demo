@@ -75,7 +75,7 @@
  doc.querySelector('.message-zoom').addEventListener('click',()=>{show(doc.querySelector('.message-words').cloneNode(true))});
  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
  const clock=doc.getElementById('clock'),counts=[...clock.querySelectorAll('b')];
- const vows=Date.parse('2027-10-23T16:00:00+02:00');
+ const vows=Date.parse('2027-09-23T16:00:00+02:00');
  let timer=0;
  function tick(){
    const seconds=Math.max(0,Math.floor((vows-Date.now())/1000));
@@ -159,7 +159,7 @@ update();
 function makeMessage(){
   const data=new FormData(form);
   const yes=data.get('attending')==='yes';
-  const lines=['Олеся и Андрис · 23 октября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
+  const lines=['Олеся и Андрис · 23 сентября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
   const append=(key,label)=>{
     let value=data.getAll(key).join(', ').trim();
     if(value) lines.push(label+' — '+value);
