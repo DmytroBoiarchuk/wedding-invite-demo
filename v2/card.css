@@ -77,9 +77,15 @@ html.shut,html.shut body{height:100%;overflow:hidden!important;overscroll-behavi
  .closed{width:145vw}
  .tap{bottom:calc(50% - 70vw)}
 }
-@media(max-aspect-ratio: 3/4){.tap{bottom:calc(50% - 66vw)}}
+@media(max-aspect-ratio: 3/4){.tap{bottom:max(4%,calc(50% - 66vw),env(safe-area-inset-bottom))}}
 @media(min-aspect-ratio: 3/4) and (max-aspect-ratio: 11/10){.tap{bottom:6%}.closed{width:124vw}}
-@media(min-aspect-ratio: 18/10){.closed{top:43%}.wax{width:min(14%,26vh)}}
+@media (aspect-ratio > 11/10){
+ #open{--hinge:min(39%,calc(69% - 17.15vw))}
+ .closed{top:var(--hinge)}
+ .outer{transform-origin:50% var(--hinge)}
+ .wax{width:min(12%,21dvh)}
+ .tap{font-size:clamp(1rem,3.4dvh,2rem);bottom:max(5.4%,env(safe-area-inset-bottom))}
+}
 @media(hover:hover){#open:hover .wax{filter:drop-shadow(1px 7px 7px #69402070)}}
 .opening #open{animation:uncover .35s .56s both}
 .opening .tap{animation:vanish .3s both}
