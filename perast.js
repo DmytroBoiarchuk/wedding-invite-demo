@@ -62,6 +62,12 @@ function setupFilm(){
       varying vec3 shade;
       void main(){
         vec3 rgb=texture2D(photo,uv).rgb;
+        // Bring out the finer crests at higher pixel densities using the same wave directions.
+        vec2 fine=vec2(1.)-abs(mod(uv*2.38+vec2(.17,.28),2.)-1.);
+        vec3 ripple=texture2D(photo,fine).rgb;
+        float crest=smoothstep(.045,.39,ripple.g);
+        rgb*=.975+.21*crest;
+        rgb+=vec3(.014,.022,.024)*crest*smoothstep(.04,.18,rgb.b);
         float k=smoothstep(.12,.56,rgb.r);
         gl_FragColor=vec4(rgb*mix(shade.x,shade.y,k)*shade.z,1.);
       }`);
@@ -207,7 +213,8 @@ function setupFilm(){
       pixelScale=next;film.width=416*next;film.height=1196*next;
       ctx.setTransform(next,0,0,next,0,0);
     }
-    const scale=Math.min(ratio,2,Math.sqrt(1780000/(w*h)));
+    const limit=matchMedia('(pointer:coarse)').matches?2300000:3840000;
+    const scale=Math.min(ratio,2.5,Math.sqrt(limit/(w*h)));
     const W=Math.round(w*scale),H=Math.round(h*scale);
     if(sea.width!==W||sea.height!==H){sea.width=W;sea.height=H}
     if(!measured&&!motion.matches)progress=clamp(window.scrollY/range);

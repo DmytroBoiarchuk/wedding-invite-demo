@@ -1,4 +1,4 @@
-:root{color-scheme:only light;--ink:#382f2c;--green:#43543a;--white:#fffdf9;--cream:#fcf8f0;--paper:url(ivory.webp);--fine:#88725560;--gap:clamp(4.3rem,7vw,7.4rem)}
+:root{color-scheme:only light;--ink:#382f2c;--green:#43543a;--white:#fffdf9;--cream:#fcf8f0;--paper:url(rag.webp);--fine:#88725560;--gap:clamp(4.3rem,7vw,7.4rem)}
 *{box-sizing:border-box}
 html{background:#fcf8f0;scroll-behavior:smooth}
 main{overflow:clip}
@@ -186,8 +186,8 @@ html,body,main,main>section,footer.paper{
   color:var(--ink);
 }
 main>section,footer.paper{
-  background-image:linear-gradient(#fcf8f0bf,#fcf8f0bf),var(--paper);
-  background-size:auto,690px auto;
+  background-image:linear-gradient(#fffdf83d,#fffdf83d),var(--paper);
+  background-size:auto,410px auto;
   background-position:center;
   position:relative;
   isolation:isolate;
@@ -206,34 +206,30 @@ h2 em{font-size:1.22em;color:#724e42;max-width:100%}
 .glyph .sr{left:0}
 .scene:after{content:'';position:absolute;inset:88% 0 0;background:linear-gradient(transparent,#060d1475);z-index:1;pointer-events:none}
 #letter:before{background-color:var(--cream)!important}
-/* Printed edges keep their natural ratio, independent of the height of the copy. */
-.itinerary,.dress{--panel:min(100%,1420px);--cut:min(36vw,28%,340px)}
-main>.itinerary{background-image:linear-gradient(#f5e4e57d,#f8e8e8ed 18%,#f9eae9ef 84%,#f6e4e587),var(--paper)}
-main>.dress{background-image:linear-gradient(#f5ead8db,#f4e9d8ed 40%,#f4e8d8eb 72%,#f5ead8da),var(--paper)}
+/* Keep each ornament at native density; the paper alone tiles. */
+main>.itinerary{background-image:linear-gradient(#f7d9db9c,#fae3e58a 50%,#f7d9db9c),var(--paper)}
+main>.dress{background-image:linear-gradient(#f5e7d691,#f9ecd969 50%,#f5e7d691),var(--paper)}
+.itinerary{--print:url(rose-press.webp);--corner:min(48vw,34rem)}
+.dress{--print:url(chantilly.webp);--corner:min(42vw,32rem)}
+.itinerary .inner{padding-block:clamp(5.4rem,12vw,9.4rem)}
 .itinerary:before,.itinerary:after,.dress:before,.dress:after,.reply:before{
  content:'';position:absolute;z-index:-1;pointer-events:none
 }
 .itinerary:before,.itinerary:after,.dress:before,.dress:after{
- inset:0 0 auto;width:var(--panel);height:var(--cut);margin:auto;
- background:var(--print) center top / 100% auto no-repeat;
- --inside:linear-gradient(to bottom,#000 0%,#000 38%,transparent 100%);
- mask-image:var(--inside);-webkit-mask-image:var(--inside)
+ inset:0 auto auto 0;width:var(--corner);aspect-ratio:3/2;
+ background:var(--print) left top / contain no-repeat;
+ --edge:linear-gradient(90deg,#000 72%,transparent 100%),linear-gradient(#000 71%,transparent 100%);
+ -webkit-mask-image:var(--edge);-webkit-mask-composite:source-in;
+ mask-image:var(--edge);mask-composite:intersect
 }
-.itinerary:after,.dress:after{
- inset:auto 0 0;background-position:center bottom;
- --inside:linear-gradient(to top,#000 0%,#000 38%,transparent 100%)
-}
-.itinerary{--print:url(pink.webp)}
-.itinerary .inner{padding-block:clamp(5.4rem,12vw,9.4rem)}
-.itinerary:before,.itinerary:after{opacity:.92}
-.dress{--print:url(lace.webp);--cut:min(63vw,48%,550px)}
-.dress:before,.dress:after{opacity:.8}
-@media(min-width:1420px){
- .itinerary:before,.itinerary:after,.dress:before,.dress:after{
-  --sides:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent);
-  -webkit-mask-image:var(--inside),var(--sides);-webkit-mask-composite:source-in;
-  mask-image:var(--inside),var(--sides);mask-composite:intersect
- }
+.itinerary:after,.dress:after{inset:auto 0 0 auto;transform:rotate(180deg)}
+.itinerary:before,.itinerary:after{opacity:.86}
+.dress:before,.dress:after{--edge:radial-gradient(ellipse 99% 109% at 0 0,#000 65%,transparent 95%)}
+@media(max-width:740px){
+ .itinerary{--corner:min(60vw,16rem)}
+ .dress{--corner:min(61vw,18.5rem)}
+ .dress .palette{padding-block:clamp(1.4rem,7vw,3.5rem)}
+ .dress .palette>p{max-width:86%}
 }
 .calendar time{color:#805244}
 .calendar h3{line-height:1.15}
