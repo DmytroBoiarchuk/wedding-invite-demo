@@ -307,7 +307,7 @@ update();
 function makeMessage(){
   const data=new FormData(form);
   const yes=data.get('attending')==='yes';
-  const lines=['Олеся и Андрис · 23 сентября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
+  const lines=['Олеся и Андрис · 23 октября 2027',...(guest?[guest]:[]),yes?'Да, с радостью!':'К сожалению, не получится прийти.'];
   const append=(key,label)=>{
     let value=data.getAll(key).join(', ').trim();
     if(value) lines.push(label+' — '+value);
