@@ -10,17 +10,17 @@
 <title>Олеся и Андрис · 23 сентября 2027 · Пераст</title>
 <meta name="description" content="Мы женимся! Приглашаем вас провести с нами 22–24 сентября на берегу Бока-Которского залива.">
 <link rel="icon" href="wax.webp">
-<link rel="preload" href="first.jpg" as="image" fetchpriority="high">
-<link href="perast.css" rel="stylesheet">
-<script defer src="perast.js"></script>
+<link rel="preload" href="first.jpg" as="image" media="(max-aspect-ratio: 9/16)" fetchpriority="high">
+<link rel="preload" href="bay.jpg" as="image" media="(min-aspect-ratio: 9/16)" fetchpriority="high">
+<link href="perast.css?v=sea2" rel="stylesheet">
+<script defer src="perast.js?v=sea2"></script>
 </head>
 <body>
 <main>
 <header class="voyage" id="home">
   <div class="scene">
     <h1 class="sr">Олеся и Андрис · 23 сентября 2027</h1>
-    <canvas class="water" aria-hidden="true" width="112" height="90"></canvas>
-    <video id="film" width="672" height="1194" preload="auto" playsinline muted disablepictureinpicture poster="first.jpg" src="perast.mp4" aria-label="Олеся и Андрис, 23 сентября 2027. Листайте, чтобы перемещаться по видео."></video>
+    <video id="film" width="672" height="1194" preload="auto" playsinline muted disablepictureinpicture data-vertical-src="perast.mp4" data-horizontal-src="bay.mp4" aria-label="Олеся и Андрис, 23 сентября 2027. Листайте, чтобы перемещаться по видео."></video>
     <a class="scroll" href="#letter">Листайте вниз<i></i></a>
   </div>
 </header>

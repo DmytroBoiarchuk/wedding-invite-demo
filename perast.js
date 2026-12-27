@@ -13,18 +13,12 @@ function setupFilm(){
   const hint=intro.querySelector('.scroll');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
 
-  const sea=intro.querySelector('canvas');
-  const ctx=sea?.getContext?.('2d',{alpha:false});
-  function backdrop(){
-    if(!ctx || clip.readyState<2 || !clip.videoWidth || !sea.offsetWidth) return;
-    const w=clip.videoWidth,h=clip.videoHeight;
-    ctx.drawImage(clip,0,0,w*.17,h,0,0,52,90);
-    ctx.drawImage(clip,w*.83,0,w*.17,h,52,0,60,90);
+  const portrait=matchMedia('(max-aspect-ratio: 9/16)');
+  // A single active decoder. Select the matching cut and preserve scroll position on rotation.
+  function chooseFilm(){
+    end=0;
+    clip.src=portrait.matches?clip.dataset.verticalSrc:clip.dataset.horizontalSrc;
   }
-  clip.addEventListener('loadeddata',backdrop);
-  clip.addEventListener('seeked',backdrop);
-  addEventListener('resize',backdrop);
-  backdrop();
   let frameId=0, target=0, end=0;
   // One browser seek at a time. On a fast swipe, skip obsolete positions.
   function render(){
@@ -52,7 +46,8 @@ function setupFilm(){
     requestFrame();
   }
   function unavailable(){
-    intro.classList.add('unavailable');clip.removeAttribute('src');
+    intro.classList.add('unavailable');
+    portrait.removeEventListener('change',chooseFilm);
     document.querySelector('footer a[href="#home"]').href='#letter';
   }
   clip.addEventListener('loadedmetadata',configure);
@@ -63,8 +58,9 @@ function setupFilm(){
   addEventListener('resize',requestFrame);
   addEventListener('pageshow',requestFrame);
   motion.addEventListener('change',configure);
-  if(clip.error)unavailable();
-  else configure();
+  portrait.addEventListener("change",chooseFilm);
+  chooseFilm();
+  configure();
 }
 setupFilm();
 
