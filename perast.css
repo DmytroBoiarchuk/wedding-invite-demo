@@ -78,8 +78,8 @@ figcaption{text-align:center;padding:.6em 0 .55em;font-size:clamp(1.9rem,3.1vw,3
 .row{margin-top:1em}
 .row>p{font-size:1rem;margin:.7rem auto 1.7rem;text-wrap:balance}
 .samples{display:flex;justify-content:center;gap:1.3%}
-.samples span{display:block;width:15%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 1px #3c2e225f;background:url(silk.webp) var(--x) var(--y)/300% 400%}
-.man .samples span{background-image:url(linen.webp);background-size:200% 500%}
+.samples span{display:block;width:15%;aspect-ratio:1;align-self:center;border-radius:50%;box-shadow:inset 0 0 1px #3c2e225f;background:url(silk.webp) var(--x) var(--y)/300% auto}
+.man .samples span{background-image:url(linen.webp);background-size:200% auto}
 .gift .pull{font-style:italic;font-size:clamp(1.85rem,2.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em;color:#72584e}
 .gift img{height:auto;aspect-ratio:1.07;min-height:0;object-fit:cover}
 
@@ -93,7 +93,7 @@ details[open] summary:after{content:"−"}
 details p{margin-top:0}
 .reply{padding:calc(var(--gap) + 3rem) 4% var(--gap)}
 .rsvp{width:min(830px,100%);margin:auto;background:var(--white);outline:1px solid #ae987760;outline-offset:-13px;box-shadow:0 4px 38px #593b2a11;padding:0 clamp(1.7rem,7vw,7rem) 4.5rem;display:flow-root}
-.post{width:155px;position:relative;aspect-ratio:946/1027;margin:-94px auto 1.6rem;transform:rotate(-7deg);filter:drop-shadow(1px 6px 5px #48331d27)}
+.post{width:155px;position:relative;aspect-ratio:680/738;margin:-94px auto 1.6rem;transform:rotate(-7deg);filter:drop-shadow(1px 6px 5px #48331d27)}
 .post>*{position:absolute;inset:0}
 .post span{inset:24% 10% auto;background:white url(note.webp) center/cover;font:italic 1.6rem var(--serif);padding:1rem 0 2.5rem}
 .post i{font:1.3rem var(--hand)}
@@ -159,12 +159,11 @@ footer .line{margin-top:4rem}
   .greeting .actions{max-width:340px;margin:2rem auto 0}
   .greeting h2{font-size:clamp(2.3rem,11vw,3.2rem)}
   .kicker{font-size:.75rem}
-  .itinerary{background-size:cover}
   .calendar li{padding-left:22%}
   .calendar time{font-size:13vw;left:0}
   .calendar h3{font-size:1.85rem}
   .calendar .kicker{letter-spacing:.13em}
-  .dress{padding:6rem 4% 3rem;background-size:126% 100%;background-position:46% center}
+  .dress{padding-inline:4%}
   .palette{width:100%}
   .palette>p,.row>p{width:92%}
   .samples{gap:1%}
@@ -217,18 +216,39 @@ h2 em{font-size:1.34em;color:#724e42;max-width:100%}
 .glyph .sr{left:0}
 .scene:after{content:'';position:absolute;inset:88% 0 0;background:linear-gradient(transparent,#060d1475);z-index:1;pointer-events:none}
 #letter:before{background-color:var(--cream)!important}
-.itinerary:before,.dress:before,.reply:before{
- content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
- -webkit-mask-image:linear-gradient(transparent 0%,#000 17%,#000 83%,transparent);
- mask-image:linear-gradient(transparent 0%,#000 17%,#000 83%,transparent)
+/* Printed edges keep their natural ratio, independent of the height of the copy. */
+.itinerary,.dress{--panel:min(100%,1420px);--cut:min(36vw,28%,340px)}
+main>.itinerary{background-image:linear-gradient(#f5e4e57d,#f8e8e8ed 18%,#f9eae9ef 84%,#f6e4e587),var(--paper)}
+main>.dress{background-image:linear-gradient(#f5ead8db,#f4e9d8ed 40%,#f4e8d8eb 72%,#f5ead8da),var(--paper)}
+.itinerary:before,.itinerary:after,.dress:before,.dress:after,.reply:before{
+ content:'';position:absolute;z-index:-1;pointer-events:none
 }
-.itinerary:before{background:linear-gradient(#fcf8f08c,#f9f2eaa1),url(pink.webp) center/100% 120%}
-.itinerary .inner{padding-block:calc(1.25 * var(--gap))}
+.itinerary:before,.itinerary:after,.dress:before,.dress:after{
+ inset:0 0 auto;width:var(--panel);height:var(--cut);margin:auto;
+ background:var(--print) center top / 100% auto no-repeat;
+ --inside:linear-gradient(to bottom,#000 0%,#000 38%,transparent 100%);
+ mask-image:var(--inside);-webkit-mask-image:var(--inside)
+}
+.itinerary:after,.dress:after{
+ inset:auto 0 0;background-position:center bottom;
+ --inside:linear-gradient(to top,#000 0%,#000 38%,transparent 100%)
+}
+.itinerary{--print:url(pink.webp)}
+.itinerary .inner{padding-block:clamp(5.4rem,12vw,9.4rem)}
+.itinerary:before,.itinerary:after{opacity:.92}
+.dress{--print:url(lace.webp);--cut:min(63vw,48%,550px)}
+.dress:before,.dress:after{opacity:.8}
+@media(min-width:1420px){
+ .itinerary:before,.itinerary:after,.dress:before,.dress:after{
+  --sides:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent);
+  -webkit-mask-image:var(--inside),var(--sides);-webkit-mask-composite:source-in;
+  mask-image:var(--inside),var(--sides);mask-composite:intersect
+ }
+}
 .calendar time{color:#805244}
-.calendar h3{white-space:nowrap}
+.calendar h3{line-height:1.15}.calendar h3 .glyph{display:block;margin:auto}
 .calendar li{min-width:0;padding-inline:5%}
-.dress:before{background:url(lace.webp) center/100% 100% no-repeat;opacity:.82}
-.dress{padding-block:calc(var(--gap) * 1.5)}
+.dress{padding-block:clamp(5rem,18vw,15rem) clamp(5rem,14vw,12rem)}
 .dress .palette p{font-size:1.16rem}
 .journey{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(1.5rem,4vw,3.5rem) 7%;align-items:center;padding-block:calc(var(--gap) * .85)}
 .transit{grid-column:1/-1;grid-row:1;text-align:center;width:min(100%,760px);margin:auto}
@@ -265,11 +285,11 @@ input,textarea{background-color:#fffdf9;color:#312b29}
  .guide,.transit,.gift{text-align:center}
  .gift img{max-width:520px;aspect-ratio:1.65;margin:auto}
  .calendar li{padding-left:24%;padding-right:0}
+ .calendar h3 .glyph{margin:0}
  .guide h2{font-size:clamp(2.35rem,8.4vw,3.75rem)}
  .greeting h2:has(.glyph){font-size:clamp(3rem,15vw,5.5rem)}
  .greeting h2{font-size:clamp(2.3rem,10vw,3.8rem)}
  .rsvp h2{line-height:1.19}
- .dress:before{background-size:120% 100%}
  .dress .palette p{font-size:1.095rem}
  .tips .inner{padding-top:1.6rem}
  .rsvp .attend legend{font-size:1.31rem}
@@ -279,7 +299,7 @@ input,textarea{background-color:#fffdf9;color:#312b29}
  .tips summary{font-size:6.8vw}
  .greeting .actions{gap:.65rem}
  .btn{min-height:48px}
- .dress{padding-block:5rem}
+ .dress{padding-block:max(5rem,18.5vw) 5rem}
  .calendar time{font-size:13vw}
  .tips h2{font-size:10.45vw}
  .rsvp h2{font-size:9.8vw}
